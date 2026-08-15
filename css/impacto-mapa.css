@@ -419,22 +419,22 @@ nav.filter-bar-scroll::-webkit-scrollbar { display: none; }
 /* ─── Nodos del Mapa ─── */
 .glow-node {
   cursor: pointer;
-  filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.7));
+  filter: drop-shadow(0 0 6px rgba(255, 31, 176, 0.8));
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  fill: #FFFFFF;
+  fill: #FF1FB0;
   stroke-width: 8px;              /* Amplía el área táctil/clickeable invisible */
-  stroke: rgba(255, 255, 255, 0.01);
+  stroke: rgba(255, 31, 176, 0.01);
   stroke-alignment: center;
   paint-order: stroke fill;
 }
 
 .glow-node:hover {
-  r: 6;
-  filter: drop-shadow(0 0 12px #00E5FF);
+  r: 4.5;
+  filter: drop-shadow(0 0 14px #FF1FB0);
 }
 
 .glow-node.node-highlighted {
-  r: 6.5;
+  r: 5.5;
   fill: #00E5FF;
   filter: drop-shadow(0 0 18px #00E5FF);
   stroke: rgba(0, 229, 255, 0.2);
