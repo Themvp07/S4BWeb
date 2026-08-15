@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- SEO -->
+  <title>Actividades & Impacto Global | Space4Build</title>
+  <meta name="description"
+    content="Proof of Work: hackathons, bootcamps y presencia territorial de la comunidad Space4Build. Mapa global interactivo con actividades verificadas on-chain.">
+  <meta name="keywords"
+    content="space4build, hackathon, blockchain, web3, mapa, actividades, builders, polkadot, ethereum, latam, impacto social">
+  <meta name="author" content="Space4Build">
+  <meta property="og:title" content="Actividades & Impacto Global | Space4Build">
+  <meta property="og:description"
+    content="Proof of Work: explora el mapa interactivo de actividades globales de Space4Build. Desde Medellín hasta Bangkok.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://space4build.xyz/actividades.html">
+  <meta property="og:image" content="assets/img/Cuadrado.png">
+
+  <link rel="icon" type="image/png" href="assets/img/Redondo.png">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/hero-glow.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/impacto-mapa.css">
+</head>
+
+<body>
+
+  <!-- ── Efectos de Fondo ── -->
+  <div class="glow-container" aria-hidden="true">
+    <div class="glow-sphere glow-1"
+      style="background: radial-gradient(circle, rgba(0,229,255,0.2) 0%, transparent 70%);"></div>
+    <div class="glow-sphere glow-2"
+      style="background: radial-gradient(circle, rgba(255,0,122,0.15) 0%, transparent 70%);"></div>
+    <div class="glow-sphere glow-3"
+      style="background: radial-gradient(circle, rgba(255,214,0,0.1) 0%, transparent 70%);"></div>
+  </div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- ══════════════════════════════════════
+       NAVBAR
+  ══════════════════════════════════════ -->
+  <header id="navbar" class="navbar" role="banner">
+    <div class="container navbar-content">
+
+      <a href="index.html" class="logo-container-img" aria-label="Space4Build — Volver al inicio">
+        <img src="assets/img/rectangular.png" alt="Space4Build" class="brand-logo-img">
+      </a>
+
+      <nav class="nav-links" role="navigation" aria-label="Navegación principal">
+        <a href="index.html#programas">Bootcamps</a>
+        <a href="index.html#eventos">Eventos</a>
+        <a href="actividades.html" aria-current="page" style="color:var(--cyber-cyan,#00E5FF)">🌐 Impacto Global</a>
+        <a href="index.html#comunidad">Comunidad</a>
+      </nav>
+
+      <a href="https://t.me/Space4Build" target="_blank" rel="noopener noreferrer" class="btn btn-community"
+        id="cta-navbar">
+        ✦ Unirse a la Comunidad
+      </a>
+
+      <button class="hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false"
+        aria-controls="mobile-menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Menu -->
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Menú móvil">
+    <a href="index.html#programas">Bootcamps &amp; Formación</a>
+    <a href="index.html#eventos">Eventos &amp; Hackathons</a>
+    <a href="actividades.html" style="color:var(--cyber-cyan,#00E5FF)">🌐 Impacto Global</a>
+    <a href="index.html#comunidad">Comunidad</a>
+    <a href="https://t.me/Space4Build" target="_blank" rel="noopener noreferrer" class="btn btn-primary"
+      style="justify-content:center;margin-top:0.5rem">✦ Unirse</a>
+  </nav>
+
+  <main>
+
+    <!-- ══════════════════════════════════════
+         HERO — CYBERPUNK HUD
+    ══════════════════════════════════════ -->
+    <section class="actividades-hero" aria-labelledby="actividades-heading">
+      <div class="container">
+
+        <!-- Breadcrumb terminal -->
+        <div class="term-breadcrumb" aria-label="Ruta de navegación">
+          <a href="index.html">~/space4build</a>
+          <span>/</span>
+          <span>actividades</span>
+          <span style="color:rgba(0,229,255,0.2)">_</span>
+        </div>
+
+        <!-- Status Badge -->
+        <div class="status-badge">
+          <span class="dot-green" aria-hidden="true"></span>
+          SISTEMA ACTIVO — PROOF OF WORK VERIFICADO
+        </div>
+
+        <!-- Título con Typewriter -->
+        <h1 id="actividades-heading" style="margin-bottom: 1rem;">
+          <span id="typewriter-title"
+            data-lines="Actividades & Impacto Global|Hackathons. Talleres. On-Chain.|Builders sin Fronteras.">Actividades
+            &amp; Impacto Global</span>
+        </h1>
+
+        <!-- Subtítulo terminal -->
+        <p class="hero-sub-cyber">
+          // Un registro vivo de hackathons, bootcamps y presencia territorial.<br>
+          // Navega el mapa, filtra por región y explora el impacto real.
+        </p>
+
+        <!-- Stats HUD Bar -->
+        <div class="hud-stats" role="list" aria-label="Estadísticas globales de impacto">
+
+          <div class="hud-stat-item" data-label="Países con presencia" role="listitem">
+            <div class="hud-stat-value" data-counter="5" data-prefix="" data-suffix="" data-duration="1200">5</div>
+          </div>
+
+          <div class="hud-stat-item" data-label="TXs On-Chain" role="listitem">
+            <div class="hud-stat-value amber" data-counter="194" data-prefix="" data-suffix="" data-duration="1800">194
+            </div>
+          </div>
+
+          <div class="hud-stat-item" data-label="Personas formadas" role="listitem">
+            <div class="hud-stat-value magenta" data-counter="500" data-prefix="+" data-suffix="" data-duration="2000">
+              +500</div>
+          </div>
+
+          <div class="hud-stat-item" data-label="Smart Contracts" role="listitem">
+            <div class="hud-stat-value" data-counter="12" data-prefix="" data-suffix="" data-duration="1400">12</div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <div class="section-separator"></div>
+
+    <!-- ══════════════════════════════════════
+         FILTROS DE UBICACIÓN
+    ══════════════════════════════════════ -->
+    <section class="section-py" style="padding-top:3rem; padding-bottom:1.5rem;">
+      <div class="container">
+
+        <div class="map-section-header">NETWORK_NODES — Ubicaciones activas</div>
+
+        <!-- Chips de Filtro (mobile scrollable) -->
+        <div class="filter-bar-wrap" style="position:relative;">
+          <nav class="filter-bar-scroll" role="group" aria-label="Filtrar por ubicación">
+            <button class="filter-chip active" data-filter="all">🌐 Todos</button>
+            <button class="filter-chip" data-filter="caracas">🇻🇪 Caracas</button>
+            <button class="filter-chip" data-filter="gran-sabana">🇻🇪 Gran Sabana</button>
+            <button class="filter-chip" data-filter="medellin">🇨🇴 Medellín</button>
+            <button class="filter-chip" data-filter="arequipa">🇵🇪 Arequipa</button>
+            <button class="filter-chip" data-filter="bangkok">🇹🇭 Bangkok</button>
+          </nav>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+         MAPA INTERACTIVO SVG — CYBERPUNK
+    ══════════════════════════════════════ -->
+    <section class="map-section animate-on-scroll">
+      <div class="container">
+        <!--
+          ── MAPA ÚNICO SVG ─────────────────────────────────────────
+          La imagen del mapa vive DENTRO del SVG como <image>.
+          Tanto la imagen como los nodos comparten el mismo viewBox
+          (0 0 1000 500), por lo que escalan juntos de forma idéntica
+          en cualquier tamaño de pantalla: desktop, tablet o mobile.
+          preserveAspectRatio="xMidYMid meet" garantiza que no haya
+          recortes inesperados en el viewport.
+          ────────────────────────────────────────────────────────── -->
+        <div class="map-wrapper" id="map-wrapper">
+          <!-- Controles de zoom HUD -->
+          <div class="map-controls" role="group" aria-label="Controles del mapa">
+            <button id="map-zoom-in" class="map-ctrl-btn" aria-label="Acercar" title="Acercar">+</button>
+            <span id="map-zoom-label" class="map-zoom-level" aria-live="polite">1.0x</span>
+            <button id="map-zoom-out" class="map-ctrl-btn" aria-label="Alejar" title="Alejar">−</button>
+            <button id="map-reset" class="map-ctrl-btn" aria-label="Restablecer vista" title="Restablecer">⊠</button>
+          </div>
+
+          <svg id="map-svg" viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid meet"
+            xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+            style="width:100%; height:100%; display:block; cursor:crosshair;"
+            aria-label="Mapa mundial interactivo — nodos de presencia de Space4Build">
+
+            <!-- ── 1. Imagen del mapa como fondo del SVG (+20% zoom centrado) ── -->
+            <image href="assets/img/map.jfif" x="-100" y="-50" width="1200" height="600"
+              preserveAspectRatio="xMidYMid meet" style="opacity:0.82" />
+
+            <!-- ── 2. Overlay oscuro cyberpunk ── -->
+            <rect width="1000" height="500" fill="rgba(8,12,20,0.42)" />
+
+            <!-- ── 3. Grid HUD ── -->
+            <defs>
+              <pattern id="mapgrid" width="50" height="50" patternUnits="userSpaceOnUse">
+                <path d="M 50 0 L 0 0 0 50" fill="none" stroke="rgba(0,229,255,0.05)" stroke-width="0.5" />
+              </pattern>
+            </defs>
+            <rect width="1000" height="500" fill="url(#mapgrid)" />
+
+            <!-- ── 4. Líneas de referencia geográfica ── -->
+            <!-- Ecuador (lat=0) -->
+            <line x1="0" y1="250" x2="1000" y2="250" stroke="rgba(0,229,255,0.08)" stroke-width="0.8"
+              stroke-dasharray="5 8" />
+            <!-- Meridiano central (lon=0) -->
+            <line x1="500" y1="0" x2="500" y2="500" stroke="rgba(0,229,255,0.05)" stroke-width="0.8"
+              stroke-dasharray="5 8" />
+
+            <!--
+              Fórmula equirectangular de referencia (cx/cy):
+                cx = ((lon + 180) / 360) * 1000
+                cy = ((90  - lat) / 180) * 500
+              Medellín    lon=-75.6  lat=6.2   → cx=290 cy=233
+              Caracas     lon=-66.9  lat=10.5  → cx=314 cy=221
+              Gran Sabana lon=-61.1  lat=4.7   → cx=330 cy=237
+              Arequipa    lon=-71.5  lat=-16.4 → cx=301 cy=295
+              Bangkok     lon=100.5  lat=13.75 → cx=779 cy=212
+            -->
+
+            <!-- ═══════════════════════════════════════════════════
+                 NODOS BASE — color neutro
+                 Los satélites de categoría los inyecta actividades-app.js
+                 automáticamente leyendo actividadesData.
+                 Para agregar una ciudad nueva:
+                   1. Copia un bloque de nodo aquí con el nuevo cx/cy
+                   2. Asigna un data-id único (= locationKey en el data file)
+                   3. Agrega el chip de filtro en .filter-bar-scroll
+                   4. Agrega las actividades en data-actividades.js
+            ═══════════════════════════════════════════════════ -->
+
+            <!-- Medellín, Colombia  lon=-75.6 lat=6.2  → cx=290 cy=233 -->
+            <circle class="node-ring" data-id="medellin" cx="252" cy="272" r="12" />
+            <circle class="glow-node" data-id="medellin" cx="252" cy="272" r="2.5" fill="#FF1FB0"
+              stroke="rgba(255,255,255,0.4)" stroke-width="1.5" role="button" tabindex="0"
+              aria-label="Medellín, Colombia">
+              <title>Medellín, Colombia</title>
+            </circle>
+            <text class="node-label" data-id="medellin" x="252" y="257">MEDELLÍN</text>
+
+            <!-- Caracas, Venezuela  lon=-66.9 lat=10.5 → cx=314 cy=221 -->
+            <circle class="node-ring" data-id="caracas" cx="280" cy="260" r="12" />
+            <circle class="glow-node" data-id="caracas" cx="280" cy="260" r="2.5" fill="#FFFFFF"
+              stroke="rgba(255,255,255,0.4)" stroke-width="1.5" role="button" tabindex="0"
+              aria-label="Caracas, Venezuela">
+              <title>Caracas, Venezuela</title>
+            </circle>
+            <text class="node-label" data-id="caracas" x="280" y="245">CARACAS</text>
+
+            <!-- La Gran Sabana, Venezuela  lon=-61.1 lat=4.7 → cx=330 cy=237 -->
+            <circle class="node-ring" data-id="gran-sabana" cx="292" cy="277" r="10" />
+            <circle class="glow-node" data-id="gran-sabana" cx="292" cy="277" r="2.5" fill="#FFFFFF"
+              stroke="rgba(255,255,255,0.4)" stroke-width="1.5" role="button" tabindex="0"
+              aria-label="La Gran Sabana, Venezuela">
+              <title>La Gran Sabana, Venezuela</title>
+            </circle>
+            <text class="node-label" data-id="gran-sabana" x="292" y="262">G.SABANA</text>
+
+            <!-- Arequipa, Perú  lon=-71.5 lat=-16.4 → cx=301 cy=295 -->
+            <circle class="node-ring" data-id="arequipa" cx="263" cy="334" r="10" />
+            <circle class="glow-node" data-id="arequipa" cx="263" cy="334" r="2.5" fill="#FFFFFF"
+              stroke="rgba(255,255,255,0.4)" stroke-width="1.5" role="button" tabindex="0" aria-label="Arequipa, Perú">
+              <title>Arequipa, Perú</title>
+            </circle>
+            <text class="node-label" data-id="arequipa" x="263" y="319">AREQUIPA</text>
+
+            <!-- Bangkok, Tailandia  lon=100.5 lat=13.75 → cx=779 cy=212 -->
+            <circle class="node-ring" data-id="bangkok" cx="779" cy="224" r="12" />
+            <circle class="glow-node" data-id="bangkok" cx="779" cy="224" r="2.5" fill="#FFFFFF"
+              stroke="rgba(255,255,255,0.4)" stroke-width="1.5" role="button" tabindex="0"
+              aria-label="Bangkok, Tailandia">
+              <title>Bangkok, Tailandia</title>
+            </circle>
+            <text class="node-label" data-id="bangkok" x="779" y="209">BANGKOK</text>
+
+            <!-- ═══════════════════════════════════════════════════
+                 Los puntos de satélite (categoria dots) se inyectan
+                 aquí automáticamente por actividades-app.js
+            ═══════════════════════════════════════════════════ -->
+
+          </svg>
+
+          <p class="map-hint" id="map-hint" aria-hidden="true">// CLICK NODE TO FILTER · SCROLL TO ZOOM</p>
+        </div><!-- /.map-wrapper -->
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+         FEED DE ACTIVIDADES
+    ══════════════════════════════════════ -->
+    <section id="activities-section" class="section-py activities-section" aria-labelledby="feed-heading">
+      <div class="container">
+
+        <div class="feed-header" id="feed-heading">ACTIVITY_LOG — Registro de actividades verificadas</div>
+
+        <!-- Renderizado dinámico via actividades-app.js -->
+        <div class="activities-grid" id="activities-container" role="list"
+          aria-label="Registro de actividades de Space4Build">
+        </div>
+
+      </div>
+    </section>
+
+    <div class="section-separator"></div>
+
+    <!-- ══════════════════════════════════════
+         CTA FINAL
+    ══════════════════════════════════════ -->
+    <section class="section-py community-section" style="padding-bottom:5rem">
+      <div class="container">
+        <div class="community-inner animate-on-scroll">
+
+          <span class="section-label" style="margin-bottom:1.75rem">
+            // ¿Quieres ser parte del mapa?
+          </span>
+
+          <h2>Construye con nosotros en la <span class="gradient-text">próxima actividad.</span></h2>
+
+          <p style="color:rgba(224,224,224,0.55); font-size:0.95rem;">
+            ¿Organizas un evento, hackathon o taller? Contáctanos para coordinar la participación de Space4Build
+            y dejar tu huella en el mapa global de builders.
+          </p>
+
+          <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.85rem;margin-top:2rem">
+            <a href="https://t.me/Space4Build" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              ✦ Telegram
+            </a>
+            <a href="index.html" class="btn btn-outline">
+              ← Inicio
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ══════════════════════════════════════
+       FOOTER
+  ══════════════════════════════════════ -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+
+        <div class="footer-brand">
+          <a href="index.html" class="logo-container-img" style="margin-bottom:1rem;display:block">
+            <img src="assets/img/rectangular.png" alt="Space4Build" class="brand-logo-img" style="height:30px">
+          </a>
+          <p>Un espacio abierto e independiente para builders y developers de todo el mundo.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Formación</h4>
+          <a href="index.html#programas">Software &amp; Arquitectura</a>
+          <a href="index.html#programas">IA &amp; Datos</a>
+          <a href="index.html#programas">CodeanDOT</a>
+          <a href="index.html#programas">Web3 &amp; Redes</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Comunidad</h4>
+          <a href="actividades.html" aria-current="page">Mapa de Actividades</a>
+          <a href="index.html#eventos">Hackathons</a>
+          <a href="https://x.com/Space4Build" target="_blank" rel="noopener noreferrer">Twitter / X</a>
+          <a href="https://warpcast.com/Builderland" target="_blank" rel="noopener noreferrer">Farcaster
+            @Builderland</a>
+        </div>
+
+        <div class="footer-backing">
+          <h4>Infraestructura Técnica</h4>
+          <p>
+            Space4Build es un colectivo abierto, impulsado por su comunidad global de developers.<br><br>
+            Iniciativa respaldada en arquitectura e ingeniería por
+            <a href="https://www.xpeprojects.xyz" target="_blank" rel="noopener noreferrer" class="backing-link">
+              XPEPROJECTS
+            </a>.
+          </p>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 Space4Build — Comunidad Global de Builders &amp; Developers. CC0.</p>
+        <div class="footer-bottom-links">
+          <a href="index.html">Inicio</a>
+          <a href="https://www.xpeprojects.xyz" target="_blank" rel="noopener noreferrer">XPEPROJECTS</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/main.js" defer></script>
+  <script src="js/stats-counter.js" defer></script>
+  <script src="js/data-actividades.js"></script>
+  <script src="js/actividades-app.js" defer></script>
+
+</body>
+
+</html>
