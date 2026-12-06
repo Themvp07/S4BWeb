@@ -62,31 +62,6 @@ body::before {
   background-size: 48px 48px !important;
 }
 
-/* ─── Navbar override para cyberpunk ─── */
-.navbar.scrolled {
-  background: rgba(8, 12, 20, 0.92) !important;
-  border-bottom-color: var(--cyber-border) !important;
-}
-
-.nav-links a:hover {
-  color: var(--cyber-cyan) !important;
-  background: rgba(0, 229, 255, 0.06) !important;
-}
-
-.btn-community {
-  background: rgba(0, 229, 255, 0.08) !important;
-  border-color: rgba(0, 229, 255, 0.3) !important;
-  color: var(--cyber-cyan) !important;
-  font-family: var(--font-terminal) !important;
-  font-size: 0.78rem !important;
-}
-
-.btn-community:hover {
-  background: rgba(0, 229, 255, 0.15) !important;
-  border-color: var(--cyber-cyan) !important;
-  box-shadow: var(--glow-cyan) !important;
-}
-
 /* ─── HERO CYBERPUNK ─── */
 .actividades-hero {
   padding: 9rem 0 3.5rem;
@@ -667,6 +642,178 @@ nav.filter-bar-scroll::-webkit-scrollbar { display: none; }
   color: rgba(224, 224, 224, 0.55);
   line-height: 1.7;
   font-family: var(--font-terminal);
+}
+
+/* Tarjeta clicable completa */
+.activity-card--link {
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.activity-card--link:focus-visible {
+  outline: 2px solid var(--cyber-cyan);
+  outline-offset: 2px;
+}
+
+/* Foto de portada 16:9 */
+.activity-cover {
+  margin-top: auto;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid rgba(0, 229, 255, 0.14);
+  background: rgba(8, 12, 20, 0.85);
+  position: relative;
+}
+
+.activity-cover-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.activity-card--link:hover .activity-cover-img {
+  transform: scale(1.04);
+}
+
+/* Portada cyberpunk de respaldo cuando aún no hay imagen */
+.activity-cover-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  background:
+    radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--cat-color, #00E5FF) 18%, transparent), transparent 70%),
+    linear-gradient(rgba(0, 229, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 229, 255, 0.04) 1px, transparent 1px);
+  background-size: 100% 100%, 24px 24px, 24px 24px;
+}
+
+.activity-cover-flag {
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.activity-cover-loc {
+  font-family: var(--font-terminal);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(224, 224, 224, 0.5);
+}
+
+.activity-card-cta {
+  font-family: var(--font-terminal);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--cyber-cyan);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  transition: transform 0.2s ease;
+}
+
+.activity-card--link:hover .activity-card-cta {
+  transform: translateX(3px);
+}
+
+.onchain-card .activity-card-cta {
+  color: var(--cyber-amber);
+}
+
+/* ─── Sección Reportes de Transparencia On-Chain ─── */
+.onchain-section {
+  padding-top: 3rem;
+  padding-bottom: 3.5rem;
+}
+
+.onchain-intro {
+  max-width: 68ch;
+  margin: -0.75rem 0 2rem;
+  font-size: 0.88rem;
+  color: rgba(224, 224, 224, 0.62);
+  line-height: 1.7;
+  font-family: var(--font-terminal);
+}
+
+.onchain-grid {
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.onchain-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.onchain-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.onchain-pill {
+  font-family: var(--font-terminal);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cyber-cyan);
+  background: rgba(0, 229, 255, 0.1);
+  border: 1px solid rgba(0, 229, 255, 0.25);
+  padding: 0.22rem 0.6rem;
+}
+
+.onchain-year {
+  font-family: var(--font-terminal);
+  font-size: 0.74rem;
+  color: rgba(224, 224, 224, 0.5);
+}
+
+.onchain-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  font-family: var(--font-terminal);
+  font-size: 0.74rem;
+  color: var(--cyber-amber);
+}
+
+.onchain-actions {
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+
+.onchain-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-terminal);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--cyber-cyan);
+  text-decoration: none;
+  border-bottom: 1px dashed rgba(0, 229, 255, 0.45);
+  padding-bottom: 0.1rem;
+  transition: opacity 0.2s ease, border-color 0.2s ease;
+}
+
+.onchain-link:hover {
+  opacity: 0.85;
+  border-bottom-color: var(--cyber-cyan);
+}
+
+.onchain-card--pending {
+  opacity: 0.82;
+  border-style: dashed;
 }
 
 /* Métricas */

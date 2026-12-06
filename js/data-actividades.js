@@ -1,13 +1,14 @@
 /**
- * data-actividades.js — v2
+ * data-actividades.js — v3
  * Space4Build — Repositorio de Actividades Comunitarias
  *
  * categoryKey válidos: "meetup" | "hackathon" | "conference" | "workshop" | "networking"
  *
- * Para añadir una ciudad nueva:
- *  1. Agrega el objeto aquí con locationKey único y coordinates { cx, cy }
- *  2. Añade el nodo SVG en actividades.html (plantilla en los comentarios del SVG)
- *  3. Añade el chip de filtro en el .filter-bar-scroll del HTML
+ * Campos clave de cada actividad:
+ *  - image: ruta local (ej. "/assets/img/actividades/medellin.webp") o URL directa ("https://...").
+ *           Si queda vacío "", la tarjeta muestra una portada cyberpunk automática.
+ *  - url:   enlace a la evidencia (post en X, Instagram, Luma, web del evento, etc.).
+ *           Si tiene url, toda la tarjeta funciona como enlace clicable.
  *
  * Fórmula de coordenadas (viewBox 0 0 1000 500 / proyección equirectangular):
  *   cx = ((longitud + 180) / 360) * 1000
@@ -25,35 +26,33 @@ const actividadesData = [
     flag: "🇨🇴",
     category: "Conferencia",
     categoryKey: "conference",
-    year: "2026",
+    year: "2025",
     coordinates: { cx: 290, cy: 233 },
     description:
-      "Circuito de 15 actividades con workshops prácticos sobre protocolos descentralizados, SDKs para desarrolladores y contratos inteligentes. Space4Build lideró sesiones de integración de herramientas on-chain para equipos de desarrollo Latam.",
-    metrics: "194 TXs On-Chain | 12 Smart Contracts Deployed | 76 Tickets Emitidos",
-    tags: ["Polkadot", "Chainlink", "Arbitrum", "Starknet", "Phala", "Avalanche"],
-    links: { repo: "", txExplorer: "https://blockscout.com" }
+      "Semana técnica organizada por Space4Build con workshops para developers sobre protocolo JAM, Agentes de IA y TEEs (Phala), robótica Web3 (Robonomics) y Vara Network.",
+    image: "/assets/img/activities/medweek.jpeg",
+    url: "https://x.com/space4build/status/1912276961147195885?a=a3V0iH9weH_wXUiSM1k&s=48"
   },
   {
-    id: "medellin-hackathon-2026",
-    title: "Hackathon Open Tech Medellín",
-    location: "Medellín, Colombia",
-    locationKey: "medellin",
-    flag: "🇨🇴",
+    id: "lima-hackathon-2024",
+    title: "La Causathon",
+    location: "Lima, Perú",
+    locationKey: "lima",
+    flag: "🇵🇪",
     category: "Hackathon",
     categoryKey: "hackathon",
-    year: "2026",
-    coordinates: { cx: 290, cy: 233 },
+    year: "2024",
+    coordinates: { cx: 248, cy: 322 },
     description:
-      "48 horas de construcción en equipos multidisciplinarios. Retos de IA + Web3 para impacto social. Space4Build coordinó la mentoría técnica y la infraestructura de evaluación de proyectos.",
-    metrics: "18 Equipos | 48 Horas | 6 Proyectos Finalistas",
-    tags: ["IA", "Web3", "Open Source", "Solidity", "Python"],
-    links: { repo: "" }
+      "4 días de construcción en equipos multidisciplinarios combinando IA y Web3 para impacto social. Space4Build coordinó la mentoría técnica y evaluación de proyectos.",
+    image: "/assets/img/activities/causathon.jpeg",
+    url: "https://x.com/space4build/status/1805372516396827023?a=ZeUwzfFwNGxncFUwOdE&s=48"
   },
 
   /* ── CARACAS, Venezuela ────────────────────────────────── */
   {
     id: "caracas-summit-2025",
-    title: "Encuentro de Innovación y Tecnología Caracas",
+    title: "Encuentro Tech - BVC",
     location: "Caracas, Venezuela",
     locationKey: "caracas",
     flag: "🇻🇪",
@@ -62,14 +61,13 @@ const actividadesData = [
     year: "2025",
     coordinates: { cx: 314, cy: 221 },
     description:
-      "Sesiones de formación técnica, mesas de trabajo sobre IA local y desarrollo de prototipos abiertos. Talleres sobre modelos locales de IA y herramientas open source para más de 150 desarrolladores venezolanos.",
-    metrics: "+150 Asistentes | 5 Workshops Técnicos | 3 Prototipos Presentados",
-    tags: ["Open Source", "Ollama", "Python", "Web3", "IA Local"],
-    links: { repo: "" }
+      "Sesiones técnicas, mesas de trabajo sobre IA local y desarrollo de prototipos abiertos junto a desarrolladores y builders en Caracas.",
+    image: "/assets/img/activities/bvc.jpeg",
+    url: "https://x.com/space4build/status/1983565388869726383?a=cUzod59Ad916W7yDNgw&s=48"
   },
   {
     id: "caracas-meetup-2025",
-    title: "Space4Build Meetup Caracas",
+    title: "Space4Build Meetup Ucab Caracas",
     location: "Caracas, Venezuela",
     locationKey: "caracas",
     flag: "🇻🇪",
@@ -78,10 +76,9 @@ const actividadesData = [
     year: "2025",
     coordinates: { cx: 314, cy: 221 },
     description:
-      "Encuentro mensual de la comunidad de builders venezolanos. Live coding, demos de proyectos en producción y espacio de networking técnico. Foco en herramientas open source y desarrollo sin fronteras.",
-    metrics: "+60 Asistentes | 4 Demo Sessions | Networking Activo",
-    tags: ["Comunidad", "Live Coding", "Open Source", "Networking"],
-    links: { repo: "" }
+      "Encuentro de la comunidad de builders venezolanos con live coding, demos de proyectos en producción y networking técnico.",
+    image: "/assets/img/activities/linkucab.jpeg",
+    url: "https://x.com/space4build/status/1936899335486124385?a=4eBpdWYM3W0t35x7tSg&s=48"
   },
 
   /* ── LA GRAN SABANA, Venezuela ─────────────────────────── */
@@ -96,10 +93,9 @@ const actividadesData = [
     year: "2025",
     coordinates: { cx: 330, cy: 237 },
     description:
-      "Formación en herramientas tecnológicas abiertas en comunidades remotas e indígenas. Proyecto de largo plazo en colaboración con organizaciones locales y el PNUD para llevar el conocimiento técnico a zonas sin acceso convencional.",
-    metrics: "+200 Personas Formadas | 4 Comunidades Alcanzadas | Conectividad Básica Habilitada",
-    tags: ["CodeanDOT", "Inclusión Digital", "Hardware", "PNUD", "Comunidades Indígenas"],
-    links: { repo: "" }
+      "Jornadas de acceso a herramientas tecnológicas abiertas en comunidades remotas e indígenas en colaboración con organizaciones locales y el PNUD.",
+    image: "/assets/img/activities/ituipon.jpeg",
+    url: "https://x.com/space4build/status/1935366005490123030?a=J1LZkvlzRGzqooIDS-k&s=48"
   },
 
   /* ── AREQUIPA, Perú ────────────────────────────────────── */
@@ -114,26 +110,60 @@ const actividadesData = [
     year: "2025",
     coordinates: { cx: 301, cy: 295 },
     description:
-      "Talleres educativos de arquitectura distribuida y desarrollo de software sin fronteras. Space4Build facilitó sesiones prácticas para desarrolladores locales interesados en Web3 y desarrollo de contratos inteligentes.",
-    metrics: "+80 Desarrolladores | 3 Talleres | 2 Proyectos Incubados",
-    tags: ["Web3", "Smart Contracts", "Education", "Open Source", "Solidity"],
-    links: { repo: "" }
+      "Sesiones prácticas de arquitectura distribuida, desarrollo de software sin fronteras y contratos inteligentes junto a la comunidad técnica local.",
+    image: "/assets/img/activities/areweek.jpeg",
+    url: "https://x.com/space4build/status/1892019286299816126?a=_jzftOaPP8zPbpbKGJU&s=48"
   },
+
+  /* ── MADRID, España ────────────────────────────────────── */
   {
-    id: "arequipa-networking-2025",
-    title: "Builders Networking Arequipa",
-    location: "Arequipa, Perú",
-    locationKey: "arequipa",
-    flag: "🇵🇪",
-    category: "Networking",
-    categoryKey: "networking",
-    year: "2025",
-    coordinates: { cx: 301, cy: 295 },
+    id: "madrid-meetup-2024",
+    title: "Space4Build Meetup Madrid",
+    location: "Madrid, España",
+    locationKey: "madrid",
+    flag: "🇪🇸",
+    category: "Meetup",
+    categoryKey: "meetup",
+    year: "2024",
+    coordinates: { cx: 464, cy: 120 },
     description:
-      "Sesión de networking técnico post-evento para conectar a builders locales con la red global de Space4Build. Presentación de oportunidades de colaboración, bounties abiertos y próximos hackathons.",
-    metrics: "+40 Builders Conectados | 3 Colaboraciones Iniciadas | Bounties Compartidos",
-    tags: ["Networking", "Builders", "Colaboración", "DAO"],
-    links: { repo: "" }
+      "Encuentro comunitario en Madrid conectando builders, desarrolladores y ecosistemas abiertos entre Europa y Latinoamérica.",
+    image: "/assets/img/activities/mad.jpeg",
+    url: "https://x.com/space4build/status/1848780090056052906?a=l4wyPSzszKETKH2OL48&s=48"
+  },
+
+  /* ── VALENCIA, España ──────────────────────────────────── */
+  {
+    id: "valencia-meetup-2024",
+    title: "Space4Build Meetup Valencia",
+    location: "Valencia, España",
+    locationKey: "valencia",
+    flag: "🇪🇸",
+    category: "Meetup",
+    categoryKey: "meetup",
+    year: "2024",
+    coordinates: { cx: 476, cy: 171 },
+    description:
+      "Sesión de encuentro y networking técnico en Valencia junto a la comunidad local de developers y entusiastas de tecnología abierta.",
+    image: "/assets/img/activities/vlc.jpeg",
+    url: "https://x.com/space4build/status/1847968994801668463?a=ypmj3tCnqF7LyRGa6eY&s=48"
+  },
+
+  /* ── BARCELONA, España ─────────────────────────────────── */
+  {
+    id: "barcelona-meetup-2024",
+    title: "Space4Build Meetup Barcelona",
+    location: "Barcelona, España",
+    locationKey: "barcelona",
+    flag: "🇪🇸",
+    category: "Meetup",
+    categoryKey: "meetup",
+    year: "2024",
+    coordinates: { cx: 488, cy: 156 },
+    description:
+      "Meetup de builders en Barcelona enfocado en compartir proyectos, experiencias técnicas y puentes de colaboración entre comunidades.",
+    image: "/assets/img/activities/bcn.jpeg",
+    url: "https://x.com/space4build/status/1837475880127401990?a=Gka9drIDV_-4CAF9BE0&s=48"
   },
 
   /* ── BANGKOK, Tailandia ────────────────────────────────── */
@@ -148,26 +178,9 @@ const actividadesData = [
     year: "2024",
     coordinates: { cx: 779, cy: 212 },
     description:
-      "Participación en mesas de desarrollo de protocolo, gobernanza abierta y sesiones con la comunidad global de builders. Space4Build representó a la comunidad latinoamericana en paneles sobre descentralización y ecosistemas de Layer 2.",
-    metrics: "Representación Latam | 5 Sesiones de Gobernanza | Networking Global",
-    tags: ["Polkadot", "Governance", "Global Hub", "Layer 2", "DAO"],
-    links: { repo: "" }
-  },
-  {
-    id: "bangkok-networking-2024",
-    title: "Latam Builders Dinner @ Devcon",
-    location: "Bangkok, Tailandia",
-    locationKey: "bangkok",
-    flag: "🇹🇭",
-    category: "Networking",
-    categoryKey: "networking",
-    year: "2024",
-    coordinates: { cx: 779, cy: 212 },
-    description:
-      "Encuentro informal de builders latinoamericanos en el contexto de Devcon 7. Espacio para conectar proyectos, alianzas y explorar posibilidades de colaboración cross-chain entre ecosistemas de Latam y Asia.",
-    metrics: "+30 Builders Latam | 8 Proyectos Representados | 2 Alianzas Formadas",
-    tags: ["Networking", "Latam", "Devcon", "Cross-chain", "Alianzas"],
-    links: { repo: "" }
+      "Participación en mesas de desarrollo de protocolo, gobernanza abierta y sesiones internacionales representando a la comunidad de builders de Latam.",
+    image: "/assets/img/activities/thai.jpeg",
+    url: "https://x.com/space4build/status/1856484868974354715?a=zjGC_6AmnXbIrYrAILY&s=48"
   }
 
 ];

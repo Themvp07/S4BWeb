@@ -7,37 +7,48 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (!filterButtons.length || !programCards.length) return;
 
+  const timers = new WeakMap();
+
   filterButtons.forEach(button => {
     button.addEventListener('click', () => {
-      // Update active state
-      filterButtons.forEach(btn => btn.classList.remove('active'));
-      button.classList.add('active');
+      // Update active & aria-pressed state
+      filterButtons.forEach(btn => {
+        const isCurrent = btn === button;
+        btn.classList.toggle('active', isCurrent);
+        btn.setAttribute('aria-pressed', String(isCurrent));
+      });
 
       const filter = button.getAttribute('data-filter');
+      let visibleIndex = 0;
 
-      // Filter cards with animation
-      programCards.forEach((card, i) => {
+      // Filter cards with animation (cancelling any pending timer)
+      programCards.forEach(card => {
+        const prevTimer = timers.get(card);
+        if (prevTimer) clearTimeout(prevTimer);
+
         const category = card.getAttribute('data-category');
         const match = filter === 'all' || category === filter;
 
         if (match) {
+          const delay = visibleIndex * 60;
+          visibleIndex++;
           card.style.display = 'block';
           card.style.opacity = '0';
           card.style.transform = 'translateY(12px)';
-          // Stagger reveal
-          requestAnimationFrame(() => {
-            setTimeout(() => {
-              card.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
-              card.style.opacity = '1';
-              card.style.transform = 'translateY(0)';
-            }, i * 60);
-          });
+
+          const timer = setTimeout(() => {
+            card.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+            card.style.opacity = '1';
+            card.style.transform = 'translateY(0)';
+          }, delay + 16);
+          timers.set(card, timer);
         } else {
           card.style.transition = 'opacity 0.2s ease';
           card.style.opacity = '0';
-          setTimeout(() => {
+          const timer = setTimeout(() => {
             card.style.display = 'none';
           }, 200);
+          timers.set(card, timer);
         }
       });
     });

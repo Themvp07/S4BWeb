@@ -140,16 +140,36 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     list.forEach((act, i) => {
-      const cat    = CATEGORY[act.categoryKey] || { label: act.category, color: '#00E5FF' };
-      const tags   = act.tags.map(t => `<span class="tag">${t}</span>`).join('');
-      const repo   = act.links?.repo ? `<a href="${act.links.repo}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">→ Repo</a>` : '';
-      const expl   = act.links?.txExplorer ? `<a href="${act.links.txExplorer}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">→ Explorer</a>` : '';
+      const cat     = CATEGORY[act.categoryKey] || { label: act.category, color: '#00E5FF' };
+      const hasUrl  = Boolean(act.url && act.url.trim());
+      const hasImg  = Boolean(act.image && act.image.trim());
 
-      const card = document.createElement('article');
-      card.className = 'activity-card';
+      const card = document.createElement(hasUrl ? 'a' : 'article');
+      card.className = hasUrl ? 'activity-card activity-card--link' : 'activity-card';
       card.style.animationDelay = `${i * 0.08}s`;
       card.setAttribute('data-location', act.locationKey);
       card.setAttribute('role', 'listitem');
+
+      if (hasUrl) {
+        card.href = act.url;
+        card.target = '_blank';
+        card.rel = 'noopener noreferrer';
+        card.setAttribute('aria-label', `${act.title} — ${act.location} (abrir evidencia)`);
+      }
+
+      const fallbackHtml = `
+        <div class="activity-cover-fallback" style="--cat-color:${cat.color};">
+          <span class="activity-cover-flag">${act.flag}</span>
+          <span class="activity-cover-loc">${act.location}</span>
+        </div>`;
+
+      const coverHtml = hasImg
+        ? `<div class="activity-cover">
+             <img src="${act.image}" alt="${act.title}" class="activity-cover-img" loading="lazy" decoding="async"
+               onerror="this.parentElement.innerHTML=\`<div class='activity-cover-fallback' style='--cat-color:${cat.color};'><span class='activity-cover-flag'>${act.flag}</span><span class='activity-cover-loc'>${act.location}</span></div>\`">
+           </div>`
+        : `<div class="activity-cover">${fallbackHtml}</div>`;
+
       card.innerHTML = `
         <div class="card-top">
           <span class="category-badge" style="background:${cat.color}22; color:${cat.color}; border:1px solid ${cat.color}44;">
@@ -162,9 +182,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <h3>${act.title}</h3>
         </div>
         <p>${act.description}</p>
-        <div class="metrics-box">${act.metrics}</div>
-        <div class="card-tags">${tags}</div>
-        ${(repo || expl) ? `<div style="display:flex;gap:.5rem;flex-wrap:wrap;">${repo}${expl}</div>` : ''}`;
+        ${coverHtml}`;
       activitiesGrid.appendChild(card);
     });
   }

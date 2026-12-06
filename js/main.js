@@ -49,6 +49,64 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  /* ── Active nav link (scroll-spy for home sections) ── */
+  const sectionNavLinks = Array.from(
+    document.querySelectorAll('.nav-links a[href^="#"], .mobile-menu a[href^="#"]')
+  ).filter(link => link.getAttribute('href').length > 1);
+
+  if (sectionNavLinks.length > 0) {
+    const sectionIds = [...new Set(sectionNavLinks.map(l => l.getAttribute('href').slice(1)))];
+    const sections = sectionIds
+      .map(id => document.getElementById(id))
+      .filter(Boolean);
+
+    const setActiveSection = (activeId) => {
+      sectionNavLinks.forEach(link => {
+        const isMatch = activeId && link.getAttribute('href') === `#${activeId}`;
+        link.classList.toggle('active', Boolean(isMatch));
+      });
+    };
+
+    const updateActiveFromScroll = () => {
+      const scrollPos = window.scrollY + 160;
+      const nearBottom = (window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 40);
+
+      let currentId = null;
+      if (nearBottom && sections.length > 0) {
+        currentId = sections[sections.length - 1].id;
+      } else {
+        for (const section of sections) {
+          if (section.offsetTop <= scrollPos) {
+            currentId = section.id;
+          }
+        }
+      }
+      setActiveSection(currentId);
+    };
+
+    sectionNavLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        setActiveSection(link.getAttribute('href').slice(1));
+      });
+    });
+
+    window.addEventListener('scroll', updateActiveFromScroll, { passive: true });
+    window.addEventListener('hashchange', () => {
+      const hashId = window.location.hash.slice(1);
+      if (sectionIds.includes(hashId)) {
+        setActiveSection(hashId);
+      } else {
+        updateActiveFromScroll();
+      }
+    });
+
+    if (window.location.hash && sectionIds.includes(window.location.hash.slice(1))) {
+      setActiveSection(window.location.hash.slice(1));
+    } else {
+      updateActiveFromScroll();
+    }
+  }
+
   /* ── Intersection Observer — Animate on scroll ── */
   const animatedEls = document.querySelectorAll('.animate-on-scroll');
 
@@ -65,6 +123,47 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   animatedEls.forEach(el => observer.observe(el));
+
+  /* ── Community CTA smooth notification ── */
+  const ctaFinalBtn = document.getElementById('cta-final-primary');
+  const communityJoinMsg = document.getElementById('community-join-msg');
+
+  if (ctaFinalBtn && communityJoinMsg) {
+    let joinMsgTimer = null;
+
+    ctaFinalBtn.addEventListener('click', () => {
+      clearTimeout(joinMsgTimer);
+      communityJoinMsg.classList.add('is-visible');
+      joinMsgTimer = setTimeout(() => {
+        communityJoinMsg.classList.remove('is-visible');
+      }, 4000);
+    });
+  }
+
+  /* ── Coming Soon buttons (Modo Beta — Hackathon) ── */
+  const comingSoonBtns = document.querySelectorAll('[data-coming-soon]');
+
+  if (comingSoonBtns.length > 0) {
+    const toast = document.createElement('div');
+    toast.className = 'coming-soon-toast';
+    toast.setAttribute('role', 'status');
+    toast.setAttribute('aria-live', 'polite');
+    document.body.appendChild(toast);
+
+    let toastTimer = null;
+
+    comingSoonBtns.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        clearTimeout(toastTimer);
+        toast.textContent = btn.getAttribute('data-coming-soon') || 'Muy pronto...';
+        toast.classList.add('is-visible');
+        toastTimer = setTimeout(() => {
+          toast.classList.remove('is-visible');
+        }, 3000);
+      });
+    });
+  }
 
   /* ── Stagger delay for grid children ── */
   document.querySelectorAll('.stagger-children > *').forEach((child, i) => {
