@@ -1043,40 +1043,31 @@
 /* ── Coming Soon Toast (Modo Beta) ── */
 .coming-soon-toast {
   position: fixed;
-  top: 84px;
-  right: 1.5rem;
+  top: 0;
+  left: 0;
   z-index: 200;
   font-family: var(--font-mono);
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   color: var(--accent-cyan);
   background: rgba(8, 12, 20, 0.96);
   border: 1px solid rgba(0, 229, 255, 0.4);
   box-shadow: var(--glow-cyan), 0 12px 32px rgba(0, 0, 0, 0.5);
-  padding: 0.65rem 1.25rem;
+  padding: 0.55rem 1.15rem;
   clip-path: var(--clip-btn);
+  white-space: nowrap;
   opacity: 0;
   visibility: hidden;
-  transform: translateY(-8px);
-  transition: opacity 0.45s ease, transform 0.45s ease, visibility 0.45s ease;
+  transform: translate(-50%, -6px);
+  transition: opacity 0.4s ease, transform 0.4s ease, visibility 0.4s ease;
   pointer-events: none;
 }
 
 .coming-soon-toast.is-visible {
   opacity: 1;
   visibility: visible;
-  transform: translateY(0);
-}
-
-@media (max-width: 640px) {
-  .coming-soon-toast {
-    right: 50%;
-    transform: translate(50%, -8px);
-  }
-  .coming-soon-toast.is-visible {
-    transform: translate(50%, 0);
-  }
+  transform: translate(-50%, 0);
 }
 
 /* ══════════════════════════════════════════

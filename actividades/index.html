@@ -22,6 +22,8 @@
   <link rel="icon" type="image/png" href="/assets/img/Redondo.png">
 
   <!-- Stylesheets -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.min.css" crossorigin="anonymous">
   <link rel="stylesheet" href="/css/main.css">
   <link rel="stylesheet" href="/css/hero-glow.css">
   <link rel="stylesheet" href="/css/components.css">
@@ -130,19 +132,10 @@
 
         <div class="map-section-header">NETWORK_NODES — Ubicaciones activas</div>
 
-        <!-- Chips de Filtro (mobile scrollable) -->
+        <!-- Chips de Filtro (generados automáticamente desde data-actividades.js) -->
         <div class="filter-bar-wrap" style="position:relative;">
-          <nav class="filter-bar-scroll" role="group" aria-label="Filtrar por ubicación">
+          <nav class="filter-bar-scroll" id="location-filters" role="group" aria-label="Filtrar por ubicación">
             <button class="filter-chip active" data-filter="all">🌐 Todos</button>
-            <button class="filter-chip" data-filter="caracas">🇻🇪 Caracas</button>
-            <button class="filter-chip" data-filter="gran-sabana">🇻🇪 Gran Sabana</button>
-            <button class="filter-chip" data-filter="medellin">🇨🇴 Medellín</button>
-            <button class="filter-chip" data-filter="lima">🇵🇪 Lima</button>
-            <button class="filter-chip" data-filter="arequipa">🇵🇪 Arequipa</button>
-            <button class="filter-chip" data-filter="madrid">🇪🇸 Madrid</button>
-            <button class="filter-chip" data-filter="valencia">🇪🇸 Valencia</button>
-            <button class="filter-chip" data-filter="barcelona">🇪🇸 Barcelona</button>
-            <button class="filter-chip" data-filter="bangkok">🇹🇭 Bangkok</button>
           </nav>
         </div>
 
@@ -150,164 +143,21 @@
     </section>
 
     <!-- ══════════════════════════════════════
-         MAPA INTERACTIVO SVG — CYBERPUNK
+         MAPA INTERACTIVO LEAFLET — DARK CYBERPUNK
     ══════════════════════════════════════ -->
     <section class="map-section animate-on-scroll">
       <div class="container">
-        <!--
-          ── MAPA ÚNICO SVG ─────────────────────────────────────────
-          La imagen del mapa vive DENTRO del SVG como <image>.
-          Tanto la imagen como los nodos comparten el mismo viewBox
-          (0 0 1000 500), por lo que escalan juntos de forma idéntica
-          en cualquier tamaño de pantalla: desktop, tablet o mobile.
-          preserveAspectRatio="xMidYMid meet" garantiza que no haya
-          recortes inesperados en el viewport.
-          ────────────────────────────────────────────────────────── -->
-        <div class="map-wrapper" id="map-wrapper">
-          <!-- Controles de zoom HUD -->
-          <div class="map-controls" role="group" aria-label="Controles del mapa">
-            <button id="map-zoom-in" class="map-ctrl-btn" aria-label="Acercar" title="Acercar">+</button>
-            <span id="map-zoom-label" class="map-zoom-level" aria-live="polite">1.0x</span>
-            <button id="map-zoom-out" class="map-ctrl-btn" aria-label="Alejar" title="Alejar">−</button>
-            <button id="map-reset" class="map-ctrl-btn" aria-label="Restablecer vista" title="Restablecer">⊠</button>
-          </div>
+        <div class="map-wrapper map-wrapper--leaflet" id="map-wrapper">
+          <button type="button" id="map-reset-global" class="map-reset-pill"
+            aria-label="Restablecer vista global del mapa" title="Vista global">
+            ⊠ Vista global
+          </button>
 
-          <svg id="map-svg" viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid meet"
-            xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
-            style="width:100%; height:100%; display:block; cursor:crosshair;"
-            aria-label="Mapa mundial interactivo — nodos de presencia de Space4Build">
+          <div id="leaflet-map" class="leaflet-map-container" role="region"
+            aria-label="Mapa mundial interactivo — nodos de presencia de Space4Build"></div>
 
-            <!-- ── 1. Imagen del mapa como fondo del SVG (+20% zoom centrado) ── -->
-            <image href="/assets/img/map.jfif" x="-100" y="-50" width="1200" height="600"
-              preserveAspectRatio="xMidYMid meet" style="opacity:0.82" />
-
-            <!-- ── 2. Overlay oscuro cyberpunk ── -->
-            <rect width="1000" height="500" fill="rgba(8,12,20,0.42)" />
-
-            <!-- ── 3. Grid HUD ── -->
-            <defs>
-              <pattern id="mapgrid" width="50" height="50" patternUnits="userSpaceOnUse">
-                <path d="M 50 0 L 0 0 0 50" fill="none" stroke="rgba(0,229,255,0.05)" stroke-width="0.5" />
-              </pattern>
-            </defs>
-            <rect width="1000" height="500" fill="url(#mapgrid)" />
-
-            <!-- ── 4. Líneas de referencia geográfica ── -->
-            <!-- Ecuador (lat=0) -->
-            <line x1="0" y1="250" x2="1000" y2="250" stroke="rgba(0,229,255,0.08)" stroke-width="0.8"
-              stroke-dasharray="5 8" />
-            <!-- Meridiano central (lon=0) -->
-            <line x1="500" y1="0" x2="500" y2="500" stroke="rgba(0,229,255,0.05)" stroke-width="0.8"
-              stroke-dasharray="5 8" />
-
-            <!--
-              Fórmula equirectangular de referencia (cx/cy):
-                cx = ((lon + 180) / 360) * 1000
-                cy = ((90  - lat) / 180) * 500
-              Medellín    lon=-75.6  lat=6.2   → cx=290 cy=233
-              Caracas     lon=-66.9  lat=10.5  → cx=314 cy=221
-              Gran Sabana lon=-61.1  lat=4.7   → cx=330 cy=237
-              Arequipa    lon=-71.5  lat=-16.4 → cx=301 cy=295
-              Bangkok     lon=100.5  lat=13.75 → cx=779 cy=212
-            -->
-
-            <!-- ═══════════════════════════════════════════════════
-                 NODOS BASE — color neutro
-                 Los satélites de categoría los inyecta actividades-app.js
-                 automáticamente leyendo actividadesData.
-                 Para agregar una ciudad nueva:
-                   1. Copia un bloque de nodo aquí con el nuevo cx/cy
-                   2. Asigna un data-id único (= locationKey en el data file)
-                   3. Agrega el chip de filtro en .filter-bar-scroll
-                   4. Agrega las actividades en data-actividades.js
-            ═══════════════════════════════════════════════════ -->
-
-            <!-- Medellín, Colombia  lon=-75.6 lat=6.2  → cx=290 cy=233 -->
-            <circle class="node-ring" data-id="medellin" cx="252" cy="272" r="12" />
-            <circle class="glow-node" data-id="medellin" cx="252" cy="272" r="2.5" fill="#FF1FB0"
-              stroke="rgba(255, 31, 176, 0.4)" stroke-width="1.5" role="button" tabindex="0"
-              aria-label="Medellín, Colombia">
-              <title>Medellín, Colombia</title>
-            </circle>
-            <text class="node-label" data-id="medellin" x="252" y="257">MEDELLÍN</text>
-
-            <!-- Caracas, Venezuela  lon=-66.9 lat=10.5 → cx=314 cy=221 -->
-            <circle class="node-ring" data-id="caracas" cx="280" cy="260" r="12" />
-            <circle class="glow-node" data-id="caracas" cx="280" cy="260" r="2.5" fill="#FF1FB0"
-              stroke="rgba(255, 31, 176, 0.4)" stroke-width="1.5" role="button" tabindex="0"
-              aria-label="Caracas, Venezuela">
-              <title>Caracas, Venezuela</title>
-            </circle>
-            <text class="node-label" data-id="caracas" x="280" y="245">CARACAS</text>
-
-            <!-- La Gran Sabana, Venezuela  lon=-61.1 lat=4.7 → cx=330 cy=237 -->
-            <circle class="node-ring" data-id="gran-sabana" cx="292" cy="277" r="10" />
-            <circle class="glow-node" data-id="gran-sabana" cx="292" cy="277" r="2.5" fill="#FF1FB0"
-              stroke="rgba(255, 31, 176, 0.4)" stroke-width="1.5" role="button" tabindex="0"
-              aria-label="La Gran Sabana, Venezuela">
-              <title>La Gran Sabana, Venezuela</title>
-            </circle>
-            <text class="node-label" data-id="gran-sabana" x="292" y="262">G.SABANA</text>
-
-            <!-- Lima, Perú  lon=-77.0 lat=-12.0 -->
-            <circle class="node-ring" data-id="lima" cx="247" cy="318" r="10" />
-            <circle class="glow-node" data-id="lima" cx="247" cy="318" r="2.5" fill="#FF1FB0"
-              stroke="rgba(255, 31, 176, 0.4)" stroke-width="1.5" role="button" tabindex="0" aria-label="Lima, Perú">
-              <title>Lima, Perú</title>
-            </circle>
-            <text class="node-label" data-id="lima" x="247" y="303">LIMA</text>
-
-            <!-- Arequipa, Perú  lon=-71.5 lat=-16.4 → cx=301 cy=295 -->
-            <circle class="node-ring" data-id="arequipa" cx="263" cy="334" r="10" />
-            <circle class="glow-node" data-id="arequipa" cx="263" cy="334" r="2.5" fill="#FF1FB0"
-              stroke="rgba(255, 31, 176, 0.4)" stroke-width="1.5" role="button" tabindex="0"
-              aria-label="Arequipa, Perú">
-              <title>Arequipa, Perú</title>
-            </circle>
-            <text class="node-label" data-id="arequipa" x="263" y="319">AREQUIPA</text>
-
-            <!-- Madrid, España  lon=-3.7 lat=40.4 -->
-            <circle class="node-ring" data-id="madrid" cx="462" cy="174" r="10" />
-            <circle class="glow-node" data-id="madrid" cx="462" cy="174" r="2.5" fill="#FF1FB0"
-              stroke="rgba(255, 31, 176, 0.4)" stroke-width="1.5" role="button" tabindex="0" aria-label="Madrid, España">
-              <title>Madrid, España</title>
-            </circle>
-            <text class="node-label" data-id="madrid" x="462" y="160">MADRID</text>
-
-            <!-- Valencia, España  lon=-0.37 lat=39.5 -->
-            <circle class="node-ring" data-id="valencia" cx="472" cy="178" r="10" />
-            <circle class="glow-node" data-id="valencia" cx="472" cy="178" r="2.5" fill="#FF1FB0"
-              stroke="rgba(255, 31, 176, 0.4)" stroke-width="1.5" role="button" tabindex="0" aria-label="Valencia, España">
-              <title>Valencia, España</title>
-            </circle>
-            <text class="node-label" data-id="valencia" x="472" y="193">VALENCIA</text>
-
-            <!-- Barcelona, España  lon=2.17 lat=41.4 -->
-            <circle class="node-ring" data-id="barcelona" cx="480" cy="170" r="10" />
-            <circle class="glow-node" data-id="barcelona" cx="480" cy="170" r="2.5" fill="#FF1FB0"
-              stroke="rgba(255, 31, 176, 0.4)" stroke-width="1.5" role="button" tabindex="0" aria-label="Barcelona, España">
-              <title>Barcelona, España</title>
-            </circle>
-            <text class="node-label" data-id="barcelona" x="480" y="156">BARCELONA</text>
-
-            <!-- Bangkok, Tailandia  lon=100.5 lat=13.75 → cx=779 cy=212 -->
-            <circle class="node-ring" data-id="bangkok" cx="779" cy="224" r="12" />
-            <circle class="glow-node" data-id="bangkok" cx="779" cy="224" r="2.5" fill="#FF1FB0"
-              stroke="rgba(255, 31, 176, 0.4)" stroke-width="1.5" role="button" tabindex="0"
-              aria-label="Bangkok, Tailandia">
-              <title>Bangkok, Tailandia</title>
-            </circle>
-            <text class="node-label" data-id="bangkok" x="779" y="209">BANGKOK</text>
-
-            <!-- ═══════════════════════════════════════════════════
-                 Los puntos de satélite (categoria dots) se inyectan
-                 aquí automáticamente por actividades-app.js
-            ═══════════════════════════════════════════════════ -->
-
-          </svg>
-
-          <p class="map-hint" id="map-hint" aria-hidden="true">// CLICK NODE TO FILTER · SCROLL TO ZOOM</p>
-        </div><!-- /.map-wrapper -->
+          <p class="map-hint" id="map-hint" aria-hidden="true">// CLICK MARKER TO FILTER · PINCH OR +/− TO ZOOM</p>
+        </div>
       </div>
     </section>
 
@@ -516,6 +366,8 @@
   </footer>
 
   <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js" crossorigin="anonymous" defer></script>
   <script src="/js/main.js" defer></script>
   <script src="/js/stats-counter.js" defer></script>
   <script src="/js/data-actividades.js"></script>

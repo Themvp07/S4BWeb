@@ -157,7 +157,17 @@ document.addEventListener('DOMContentLoaded', () => {
         e.preventDefault();
         clearTimeout(toastTimer);
         toast.textContent = btn.getAttribute('data-coming-soon') || 'Muy pronto...';
+
+        // Posicionar justo debajo y centrado respecto al botón presionado
+        const rect = btn.getBoundingClientRect();
+        const centerX = rect.left + rect.width / 2;
+        const topY = rect.bottom + 10;
+        const safeX = Math.max(90, Math.min(window.innerWidth - 90, centerX));
+
+        toast.style.left = `${safeX}px`;
+        toast.style.top = `${topY}px`;
         toast.classList.add('is-visible');
+
         toastTimer = setTimeout(() => {
           toast.classList.remove('is-visible');
         }, 3000);

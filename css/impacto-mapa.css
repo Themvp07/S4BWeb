@@ -728,6 +728,213 @@ nav.filter-bar-scroll::-webkit-scrollbar { display: none; }
   color: var(--cyber-amber);
 }
 
+/* ─── Mapa Leaflet Cyberpunk Dark Matter ─── */
+.map-wrapper--leaflet {
+  position: relative;
+  height: 480px;
+  aspect-ratio: auto;
+  overflow: hidden;
+  border: 1px solid var(--cyber-border);
+  background: #080C14;
+}
+
+.leaflet-map-container {
+  width: 100%;
+  height: 100%;
+  background: #080C14;
+  z-index: 1;
+}
+
+/* Convertir tiles de OpenStreetMap a modo oscuro cyberpunk azul/cyan */
+.leaflet-map-container .leaflet-tile-pane {
+  filter: invert(100%) hue-rotate(185deg) brightness(0.88) contrast(0.95) saturate(0.85);
+}
+
+.leaflet-attribution-flag {
+  display: none !important;
+}
+
+/* Botón Vista Global */
+.map-reset-pill {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 500;
+  font-family: var(--font-terminal);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cyber-cyan);
+  background: rgba(8, 12, 20, 0.9);
+  border: 1px solid rgba(0, 229, 255, 0.35);
+  padding: 0.4rem 0.75rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.map-reset-pill:hover {
+  background: rgba(0, 229, 255, 0.14);
+  border-color: var(--cyber-cyan);
+  box-shadow: var(--glow-cyan);
+}
+
+/* Controles de zoom Leaflet en estilo cyberpunk */
+.leaflet-map-container .leaflet-control-zoom {
+  border: 1px solid rgba(0, 229, 255, 0.3) !important;
+  box-shadow: none !important;
+}
+
+.leaflet-map-container .leaflet-control-zoom a {
+  background: rgba(8, 12, 20, 0.92) !important;
+  color: var(--cyber-cyan) !important;
+  border-bottom-color: rgba(0, 229, 255, 0.2) !important;
+  font-family: var(--font-terminal);
+  font-weight: 700;
+}
+
+.leaflet-map-container .leaflet-control-zoom a:hover {
+  background: rgba(0, 229, 255, 0.15) !important;
+}
+
+.leaflet-map-container .leaflet-control-attribution {
+  background: rgba(8, 12, 20, 0.75) !important;
+  color: rgba(224, 224, 224, 0.45) !important;
+  font-size: 10px !important;
+}
+
+.leaflet-map-container .leaflet-control-attribution a {
+  color: rgba(0, 229, 255, 0.65) !important;
+}
+
+/* Marcador Neón */
+.s4b-marker-wrapper {
+  background: transparent;
+  border: none;
+}
+
+.s4b-marker {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.s4b-marker-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #FF1FB0;
+  border: 2px solid #080C14;
+  box-shadow: 0 0 10px rgba(255, 31, 176, 0.85), 0 0 20px rgba(255, 31, 176, 0.45);
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.s4b-marker-pulse {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 31, 176, 0.55);
+  animation: s4b-pulse 2.2s infinite ease-out;
+}
+
+.s4b-marker:hover .s4b-marker-dot {
+  transform: scale(1.25);
+}
+
+.s4b-marker.is-active .s4b-marker-dot {
+  background: var(--cyber-cyan);
+  transform: scale(1.3);
+  box-shadow: 0 0 12px rgba(0, 229, 255, 0.95), 0 0 24px rgba(0, 229, 255, 0.55);
+}
+
+.s4b-marker.is-active .s4b-marker-pulse {
+  border-color: rgba(0, 229, 255, 0.75);
+}
+
+.s4b-marker-count {
+  position: absolute;
+  top: -2px;
+  right: -3px;
+  min-width: 15px;
+  height: 15px;
+  padding: 0 3px;
+  border-radius: 999px;
+  background: #080C14;
+  border: 1px solid var(--cyber-cyan);
+  color: var(--cyber-cyan);
+  font-family: var(--font-terminal);
+  font-size: 9px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+/* Cluster Neón */
+.s4b-cluster-wrapper {
+  background: transparent;
+  border: none;
+}
+
+.s4b-cluster {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(8, 12, 20, 0.88);
+  border: 2px solid var(--cyber-cyan);
+  box-shadow: 0 0 14px rgba(0, 229, 255, 0.55);
+  color: var(--cyber-cyan);
+  font-family: var(--font-terminal);
+  font-size: 0.78rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.s4b-cluster:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 20px rgba(0, 229, 255, 0.85);
+}
+
+/* Tooltip cyberpunk */
+.s4b-leaflet-tooltip {
+  background: rgba(8, 12, 20, 0.95) !important;
+  border: 1px solid rgba(0, 229, 255, 0.45) !important;
+  color: #E0E0E0 !important;
+  font-family: var(--font-terminal) !important;
+  font-size: 0.75rem !important;
+  padding: 0.35rem 0.65rem !important;
+  border-radius: 2px !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5), 0 0 12px rgba(0, 229, 255, 0.2) !important;
+}
+
+.s4b-leaflet-tooltip::before {
+  border-top-color: rgba(0, 229, 255, 0.45) !important;
+}
+
+.s4b-tt-meta {
+  color: var(--cyber-cyan);
+}
+
+@keyframes s4b-pulse {
+  0%   { transform: scale(0.75); opacity: 0.85; }
+  100% { transform: scale(1.65); opacity: 0; }
+}
+
+@media (max-width: 768px) {
+  .map-wrapper--leaflet {
+    height: 360px;
+  }
+}
+
 /* ─── Sección Reportes de Transparencia On-Chain ─── */
 .onchain-section {
   padding-top: 3rem;

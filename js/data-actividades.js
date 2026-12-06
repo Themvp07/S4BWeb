@@ -1,18 +1,12 @@
 /**
- * data-actividades.js — v3
+ * data-actividades.js — v4 (Leaflet Lat/Lng)
  * Space4Build — Repositorio de Actividades Comunitarias
  *
  * categoryKey válidos: "meetup" | "hackathon" | "conference" | "workshop" | "networking"
  *
- * Campos clave de cada actividad:
- *  - image: ruta local (ej. "/assets/img/actividades/medellin.webp") o URL directa ("https://...").
- *           Si queda vacío "", la tarjeta muestra una portada cyberpunk automática.
- *  - url:   enlace a la evidencia (post en X, Instagram, Luma, web del evento, etc.).
- *           Si tiene url, toda la tarjeta funciona como enlace clicable.
- *
- * Fórmula de coordenadas (viewBox 0 0 1000 500 / proyección equirectangular):
- *   cx = ((longitud + 180) / 360) * 1000
- *   cy = ((90 - latitud)   / 180) * 500
+ * Para añadir una ciudad nueva:
+ *   Solo agrega un objeto aquí con su locationKey único y sus coordenadas reales { lat, lng }.
+ *   El mapa (Leaflet) y los botones de filtro se generan automáticamente.
  */
 
 const actividadesData = [
@@ -23,26 +17,32 @@ const actividadesData = [
     title: "Medellín Blockchain Week",
     location: "Medellín, Colombia",
     locationKey: "medellin",
+    cityLabel: "Medellín",
     flag: "🇨🇴",
     category: "Conferencia",
     categoryKey: "conference",
     year: "2025",
-    coordinates: { cx: 290, cy: 233 },
+    lat: 6.2442,
+    lng: -75.5812,
     description:
       "Semana técnica organizada por Space4Build con workshops para developers sobre protocolo JAM, Agentes de IA y TEEs (Phala), robótica Web3 (Robonomics) y Vara Network.",
     image: "/assets/img/activities/medweek.jpeg",
     url: "https://x.com/space4build/status/1912276961147195885?a=a3V0iH9weH_wXUiSM1k&s=48"
   },
+
+  /* ── LIMA, Perú ────────────────────────────────────────── */
   {
     id: "lima-hackathon-2024",
     title: "La Causathon",
     location: "Lima, Perú",
     locationKey: "lima",
+    cityLabel: "Lima",
     flag: "🇵🇪",
     category: "Hackathon",
     categoryKey: "hackathon",
     year: "2024",
-    coordinates: { cx: 248, cy: 322 },
+    lat: -12.0464,
+    lng: -77.0428,
     description:
       "4 días de construcción en equipos multidisciplinarios combinando IA y Web3 para impacto social. Space4Build coordinó la mentoría técnica y evaluación de proyectos.",
     image: "/assets/img/activities/causathon.jpeg",
@@ -55,11 +55,13 @@ const actividadesData = [
     title: "Encuentro Tech - BVC",
     location: "Caracas, Venezuela",
     locationKey: "caracas",
+    cityLabel: "Caracas",
     flag: "🇻🇪",
     category: "Workshop",
     categoryKey: "workshop",
     year: "2025",
-    coordinates: { cx: 314, cy: 221 },
+    lat: 10.4806,
+    lng: -66.9036,
     description:
       "Sesiones técnicas, mesas de trabajo sobre IA local y desarrollo de prototipos abiertos junto a desarrolladores y builders en Caracas.",
     image: "/assets/img/activities/bvc.jpeg",
@@ -70,11 +72,13 @@ const actividadesData = [
     title: "Space4Build Meetup Ucab Caracas",
     location: "Caracas, Venezuela",
     locationKey: "caracas",
+    cityLabel: "Caracas",
     flag: "🇻🇪",
     category: "Meetup",
     categoryKey: "meetup",
     year: "2025",
-    coordinates: { cx: 314, cy: 221 },
+    lat: 10.4806,
+    lng: -66.9036,
     description:
       "Encuentro de la comunidad de builders venezolanos con live coding, demos de proyectos en producción y networking técnico.",
     image: "/assets/img/activities/linkucab.jpeg",
@@ -87,11 +91,13 @@ const actividadesData = [
     title: "Alfabetización Digital Remota",
     location: "La Gran Sabana, Venezuela",
     locationKey: "gran-sabana",
+    cityLabel: "Gran Sabana",
     flag: "🇻🇪",
     category: "Workshop",
     categoryKey: "workshop",
     year: "2025",
-    coordinates: { cx: 330, cy: 237 },
+    lat: 5.0167,
+    lng: -61.0833,
     description:
       "Jornadas de acceso a herramientas tecnológicas abiertas en comunidades remotas e indígenas en colaboración con organizaciones locales y el PNUD.",
     image: "/assets/img/activities/ituipon.jpeg",
@@ -104,11 +110,13 @@ const actividadesData = [
     title: "Arequipa Blockchain Week",
     location: "Arequipa, Perú",
     locationKey: "arequipa",
+    cityLabel: "Arequipa",
     flag: "🇵🇪",
     category: "Conferencia",
     categoryKey: "conference",
     year: "2025",
-    coordinates: { cx: 301, cy: 295 },
+    lat: -16.4090,
+    lng: -71.5375,
     description:
       "Sesiones prácticas de arquitectura distribuida, desarrollo de software sin fronteras y contratos inteligentes junto a la comunidad técnica local.",
     image: "/assets/img/activities/areweek.jpeg",
@@ -121,11 +129,13 @@ const actividadesData = [
     title: "Space4Build Meetup Madrid",
     location: "Madrid, España",
     locationKey: "madrid",
+    cityLabel: "Madrid",
     flag: "🇪🇸",
     category: "Meetup",
     categoryKey: "meetup",
     year: "2024",
-    coordinates: { cx: 464, cy: 120 },
+    lat: 40.4168,
+    lng: -3.7038,
     description:
       "Encuentro comunitario en Madrid conectando builders, desarrolladores y ecosistemas abiertos entre Europa y Latinoamérica.",
     image: "/assets/img/activities/mad.jpeg",
@@ -138,11 +148,13 @@ const actividadesData = [
     title: "Space4Build Meetup Valencia",
     location: "Valencia, España",
     locationKey: "valencia",
+    cityLabel: "Valencia",
     flag: "🇪🇸",
     category: "Meetup",
     categoryKey: "meetup",
     year: "2024",
-    coordinates: { cx: 476, cy: 171 },
+    lat: 39.4699,
+    lng: -0.3763,
     description:
       "Sesión de encuentro y networking técnico en Valencia junto a la comunidad local de developers y entusiastas de tecnología abierta.",
     image: "/assets/img/activities/vlc.jpeg",
@@ -155,11 +167,13 @@ const actividadesData = [
     title: "Space4Build Meetup Barcelona",
     location: "Barcelona, España",
     locationKey: "barcelona",
+    cityLabel: "Barcelona",
     flag: "🇪🇸",
     category: "Meetup",
     categoryKey: "meetup",
     year: "2024",
-    coordinates: { cx: 488, cy: 156 },
+    lat: 41.3874,
+    lng: 2.1686,
     description:
       "Meetup de builders en Barcelona enfocado en compartir proyectos, experiencias técnicas y puentes de colaboración entre comunidades.",
     image: "/assets/img/activities/bcn.jpeg",
@@ -172,11 +186,13 @@ const actividadesData = [
     title: "Sub0 & Devcon Side-Events",
     location: "Bangkok, Tailandia",
     locationKey: "bangkok",
+    cityLabel: "Bangkok",
     flag: "🇹🇭",
     category: "Conferencia",
     categoryKey: "conference",
     year: "2024",
-    coordinates: { cx: 779, cy: 212 },
+    lat: 13.7563,
+    lng: 100.5018,
     description:
       "Participación en mesas de desarrollo de protocolo, gobernanza abierta y sesiones internacionales representando a la comunidad de builders de Latam.",
     image: "/assets/img/activities/thai.jpeg",

@@ -22,9 +22,16 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   cloneSet();
-  // Si el contenido es más angosto que 2x el viewport, clonar un set extra
-  while (track.scrollWidth < viewport.clientWidth * 2.5) {
+  // Si el contenido ya tiene ancho calculado y es más angosto que 2x el viewport, clonar como máximo 2 sets extra
+  let extraClones = 0;
+  while (
+    track.scrollWidth > 0 &&
+    viewport.clientWidth > 0 &&
+    track.scrollWidth < viewport.clientWidth * 2.5 &&
+    extraClones < 2
+  ) {
     cloneSet();
+    extraClones++;
   }
 
   let singleSetWidth = 0;
@@ -37,6 +44,7 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   measureSetWidth();
+  window.addEventListener('load', measureSetWidth);
   window.addEventListener('resize', measureSetWidth);
 
   const normalizeScroll = () => {
