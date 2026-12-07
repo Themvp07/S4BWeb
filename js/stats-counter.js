@@ -1,4 +1,9 @@
-// js/stats-counter.js — Animación de contadores comunitarios
+/**
+ * js/stats-counter.js — Animación ascendente de contadores numéricos (`[data-counter]`)
+ *
+ * Importante: el valor objetivo se lee de `data-counter="..."` (no del texto interno).
+ */
+'use strict';
 
 document.addEventListener('DOMContentLoaded', () => {
 
@@ -45,6 +50,7 @@ document.addEventListener('DOMContentLoaded', () => {
         observer.unobserve(entry.target);
 
         const target = parseInt(entry.target.dataset.counter, 10);
+        if (!Number.isFinite(target)) return;
         const prefix = entry.target.dataset.prefix || '';
         const suffix = entry.target.dataset.suffix || '';
         const duration = parseInt(entry.target.dataset.duration || 1800, 10);

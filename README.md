@@ -1,6 +1,8 @@
 # 🚀 Space4Build — Web Platform
 
-Plataforma web oficial de **Space4Build**, comunidad global independiente de builders, desarrolladores y creadores tecnológicos enfocados en desarrollo de software, inteligencia artificial, sistemas descentralizados e impacto social en el territorio.
+> 🌐 **Idioma / Language:** **Español** · [English](README.en.md)
+
+Plataforma web oficial de **Space4Build** ([www.space4build.xyz](https://www.space4build.xyz/)), comunidad global abierta e independiente de builders, desarrolladores y creadores tecnológicos enfocada en apertura tecnológica, trayectoria internacional y colaboración empresarial.
 
 ---
 
@@ -8,149 +10,174 @@ Plataforma web oficial de **Space4Build**, comunidad global independiente de bui
 
 ```text
 WebS4B/
-├── index.html                  # Landing page principal (Hero, Programas, Eventos, Impacto, Comunidad)
-├── actividades.html            # Subpágina interactiva (Mapa Global HUD, Registro de Actividades)
-├── README.md                   # Documentación y guía de desarrollo / mantenimiento
-├── guia.md                     # Documento maestro con recopilación de contenidos y directrices
+├── index.html                  # Portada principal (Hero, Zona Builder, Eventos, Colaboraciones, Comunidad)
+├── actividades/
+│   └── index.html              # Impacto Global: Mapa interactivo (Leaflet), Activity Log y Reportes On-Chain
+├── actividades.html            # Redirección automática a /actividades/ (compatibilidad con enlaces antiguos)
+├── modo-beta/
+│   └── index.html              # Página en construcción para la próxima hackathon (Modo Beta)
+├── README.md                   # Documentación general (Español)
+├── README.en.md                # Documentación general (English)
+├── CONTRIBUTING.md             # Guía de contribución y estándares de código/seguridad
+├── AGENTS.md                   # Contexto arquitectónico e invariantes para agentes de IA
+├── LICENSE                     # Licencia abierta CC0 1.0 Universal
+├── robots.txt                  # Reglas de indexación para buscadores
+├── sitemap.xml                 # Mapa de URLs públicas para SEO
 ├── assets/
 │   └── img/
-│       ├── Cuadrado.png        # Logo cuadrado oficial
+│       ├── Cuadrado.png        # Logo cuadrado oficial (Open Graph)
 │       ├── Redondo.png         # Logo redondo oficial (Favicon)
 │       ├── rectangular.png     # Logo horizontal oficial (Navbar y Footer)
-│       ├── hero-banner.jpg     # Imagen de cabecera en Landing Page
-│       └── map.jfif            # Imagen base de alta resolución del mapa mundial
+│       ├── hero-banner.jpg     # Imagen principal del Hero
+│       ├── modo-beta-hackathon.jpg # Banner de Modo Beta Hackathon
+│       ├── activities/         # Fotos de portada 16:9 de cada actividad en ACTIVITY_LOG
+│       └── reportes/           # Portadas de los reportes públicos en ONCHAIN_TRANSPARENCY
 ├── css/
-│   ├── main.css                # Variables globales, reset, scanlines CRT, fuentes y utilidades HUD
-│   ├── components.css          # Componentes de la landing page (Navbar, Hero, Cards, Footer, Botones)
-│   ├── impacto-mapa.css        # Estilos específicos de actividades.html, mapa interactivo y animaciones
-│   └── hero-glow.css           # Efectos de esferas y resplandores de fondo
+│   ├── main.css                # Variables globales, reset, espaciado, scanlines CRT y utilidades
+│   ├── components.css          # Navbar unificado, Hero, Zona Builder, Eventos, Carrusel, Comunidad, Footer
+│   ├── impacto-mapa.css        # Estilos de /actividades/, mapa Leaflet oscuro, fichas y sección On-Chain
+│   └── hero-glow.css           # Esferas y resplandores de fondo
 └── js/
-    ├── main.js                 # Comportamientos globales (Navbar scroll, menú móvil hamburguesa)
-    ├── filter-programs.js      # Filtro interactivo de programas en index.html
-    ├── stats-counter.js        # Animación de conteo ascendente en contadores numéricos
-    ├── data-actividades.js     # Repositorio central de datos de actividades y ciudades
-    └── actividades-app.js      # Motor interactivo de actividades.html (Pan/Zoom SVG, Nodos, Feed)
+    ├── main.js                 # Navbar scroll, scroll-spy activo, menú móvil, toasts de Comunidad y Modo Beta
+    ├── filter-programs.js      # Filtro interactivo por áreas en Zona Builder
+    ├── stats-counter.js        # Animación ascendente de contadores (lee el atributo data-counter)
+    ├── partners-carousel.js    # Carrusel infinito de colaboraciones (auto-scroll, flechas, drag y touch)
+    ├── data-actividades.js     # Repositorio central de actividades y ciudades (lat/lng, imagen, enlace)
+    └── actividades-app.js      # Controlador de /actividades/ (Leaflet, clusters, chips automáticos y feed)
 ```
 
 ---
 
-## 🎨 Sistema de Diseño y Filosofía Visual
+## 🎨 Sistema de Diseño
 
-- **Estilo:** *Cyberpunk / Synthwave / Hacker Underground*
-- **Paleta de Colores Principal:**
+- **Estilo:** *Cyberpunk / Dark HUD*
+- **Paleta Principal:**
   - Fondo profundo: `#080C14`
-  - Azul Cyber / Tarjetas: `#0D1527`
-  - Acento Eléctrico (Cian): `#00E5FF`
-  - Acento Neón (Magenta): `#FF007A`
-  - Acento Alerta (Ámbar / Oro): `#FFD600`
-  - Acento Terminal (Verde Neón): `#00FF9C`
-- **Tipografías:**
-  - Display / Títulos: **Orbitron** (Google Fonts)
-  - HUD / Metadata / Terminal: **Space Mono** (Google Fonts)
-  - Cuerpo / Lectura fluida: **Inter** (Google Fonts)
-- **Ingeniería:** *Vanilla Engineering Only* (HTML5 semántico, CSS3 nativo con CSS Custom Properties, JavaScript ES6+ sin librerías pesadas ni frameworks).
+  - Tarjetas: `#0D1420`
+  - Cian eléctrico: `#00E5FF`
+  - Magenta neón: `#FF1FB0` / `#FF007A`
+  - Ámbar / Oro: `#FFD600`
+  - Verde neón: `#00FF9C`
+- **Tipografías:** **Orbitron** (títulos), **Space Mono** (HUD / etiquetas / botones), **Inter** (lectura).
+- **Stack:** HTML5 semántico, CSS3 nativo y JavaScript vanilla + **Leaflet 1.9.4** y **Leaflet.markercluster 1.5.3** (vía CDN) únicamente en `/actividades/`.
 
 ---
 
-## 🗺️ Guía del Mapa Interactivo y Sistema de Nodos
+## 🗺️ Mapa Interactivo y Registro de Actividades (`/actividades/`)
 
-El mapa en `actividades.html` funciona mediante un sistema de **dos capas sincronizadas en un único SVG (`viewBox="0 0 1000 500"`)**:
-1. **Fondo:** Imagen `assets/img/map.jfif` escalada e integrada mediante `<image>`.
-2. **Capa Interactiva:** Nodos SVG con soporte nativo de **Pan & Zoom** (drag, rueda del mouse, botones HUD y gestos táctiles en móvil).
+El mapa en `actividades/index.html` funciona con **Leaflet + tiles gratuitos de OpenStreetMap** estilizados en modo oscuro cyberpunk vía CSS, con **clustering automático** para agrupar ciudades cercanas y desplegarlas al hacer zoom o clic.
 
-### 1. Comportamiento Visual de los Nodos (UX On-Demand)
-- **En reposo:** Los nodos se muestran como **puntos blancos discretos** (`glow-node`) sin texto ni sobrecarga visual.
-- **Al interactuar (clic / tap / filtro):**
-  1. El nodo seleccionado se ilumina con **resplandor cian activo**.
-  2. Se revela el **nombre de la ciudad** (`node-label`).
-  3. Se proyectan en órbita pequeños **satélites de colores** que indican qué tipos de actividades se han realizado allí.
-  4. **Sin duplicados de color:** Si una ciudad tiene múltiples actividades de una misma categoría (por ejemplo, 3 meetups), solo se muestra 1 satélite de ese color.
+### Colores por Categoría (`categoryKey`)
 
----
-
-### 2. Colores por Categoría de Actividad
-
-| Categoría | Color | Código Hex | Descripción |
+| Categoría | `categoryKey` | Color | Uso |
 | :--- | :--- | :--- | :--- |
-| **Meetup** | 🔵 Cian Eléctrico | `#00E5FF` | Encuentros comunitarios, live coding y charlas mensuales. |
-| **Hackathon** | 🔴 Magenta / Hot Pink | `#FF007A` | Maratones de código abierto y competencias de desarrollo. |
-| **Conferencia** | 🟡 Ámbar / Oro | `#FFD600` | Cumbres técnicas, conferencias globales y side-events. |
-| **Workshop** | 🟣 Púrpura | `#8B5CF6` | Talleres prácticos de formación, bootcamps y alfabetización. |
-| **Networking** | 🟢 Verde Neón | `#00FF9C` | Cenas de builders, vinculación estratégica y espacios DAO. |
+| **Meetup** | `meetup` | `#00E5FF` (Cian) | Encuentros comunitarios, live coding y charlas. |
+| **Hackathon** | `hackathon` | `#FF007A` (Magenta) | Hackathons y maratones de construcción. |
+| **Conferencia** | `conference` | `#FFD600` (Ámbar) | Conferencias, Tech Weeks y jornadas híbridas. |
+| **Workshop** | `workshop` | `#8B5CF6` (Púrpura) | Talleres técnicos y sesiones prácticas. |
+| **Networking** | `networking` | `#00FF9C` (Verde) | Encuentros de builders y alianzas. |
 
 ---
 
-## 🛠️ ¿Cómo Agregar Nuevas Ciudades y Actividades?
+### 🛠️ Cómo Agregar una Nueva Actividad o Ciudad (1 solo paso)
 
-Para incorporar una nueva ubicación o actividad al sistema, sigue estos **3 pasos**:
+No hace falta editar HTML ni calcular píxeles: los **marcadores del mapa** y los **botones de filtro superiores** se generan automáticamente leyendo `js/data-actividades.js`.
 
-### Paso 1: Registrar las Actividades en `js/data-actividades.js`
-
-Abre el archivo `js/data-actividades.js` y añade el objeto de la actividad en el array `actividadesData`:
+1. Guarda la foto de portada (recomendado `.jpeg` o `.webp`, ~120–250 KB) en `assets/img/activities/`.
+2. Agrega un objeto en el arreglo `actividadesData` dentro de `js/data-actividades.js`:
 
 ```javascript
 {
-  id: "buenos-aires-hackathon-2026",
-  title: "Hackathon Web3 Buenos Aires",
-  location: "Buenos Aires, Argentina",
-  locationKey: "buenos-aires", // Identificador único de la ciudad (slug)
-  flag: "🇦🇷",
-  category: "Hackathon",
-  categoryKey: "hackathon",     // Valores: meetup | hackathon | conference | workshop | networking
+  id: "ciudad-evento-2026",
+  title: "Nombre de la actividad",
+  location: "Ciudad, País",
+  locationKey: "ciudad",         // Slug único por ciudad (si repites ciudad, usa el mismo)
+  cityLabel: "Ciudad",           // Texto corto para el chip de filtro
+  flag: "🇨🇴",
+  category: "Conferencia",
+  categoryKey: "conference",     // meetup | hackathon | conference | workshop | networking
   year: "2026",
-  coordinates: { cx: 286, cy: 375 },
-  description: "Desarrollo intensivo de soluciones abiertas para la comunidad.",
-  metrics: "120 Builders | 15 Proyectos | $10k Bounties",
-  tags: ["Ethereum", "Open Source", "Solidity", "IA"],
-  links: {
-    repo: "https://github.com/...",
-    txExplorer: "https://explorer..."
-  }
+  lat: 6.2442,                   // Latitud real
+  lng: -75.5812,                 // Longitud real
+  description: "Resumen breve de la actividad y participación de Space4Build.",
+  image: "/assets/img/activities/mi-foto.jpeg",
+  url: "https://x.com/space4build/status/..."
 }
 ```
 
-> **Nota:** Si en una ciudad vas a registrar **múltiples actividades**, simplemente repite el mismo `locationKey` en cada una de ellas (por ejemplo, una con `categoryKey: "meetup"` y otra con `categoryKey: "conference"`). El sistema agrupará y desplegará los satélites de color correspondientes automáticamente.
+- Si una ficha tiene `url`, **toda la tarjeta** funciona como enlace hacia la evidencia.
+- Si `image` se deja vacío `""` o falla al cargar, se muestra una portada cyberpunk de respaldo automáticamente.
 
 ---
 
-### Paso 2: Agregar el Nodo SVG en `actividades.html`
+## 📄 Reportes de Transparencia (`ONCHAIN_TRANSPARENCY`)
 
-Abre `actividades.html`, ubica la sección `<!-- NODOS BASE -->` dentro de `<svg id="map-svg">` e inserta el siguiente bloque con las coordenadas `cx` y `cy`:
+La sección inferior de `actividades/index.html` muestra los reportes públicos y documentación de transparencia (Arequipa Blockchain Week, Medellín Blockchain Week, ConnETH Latam y La Causathon), con portadas almacenadas en `assets/img/reportes/` y enlaces directos a sus publicaciones públicas.
 
-```html
-<!-- Buenos Aires, Argentina -->
-<circle class="node-ring" data-id="buenos-aires" cx="286" cy="375" r="10" />
-<circle class="glow-node" data-id="buenos-aires" cx="286" cy="375" r="2.5" fill="#FFFFFF"
-  stroke="rgba(255,255,255,0.4)" stroke-width="1.5" role="button" tabindex="0"
-  aria-label="Buenos Aires, Argentina">
-  <title>Buenos Aires, Argentina</title>
-</circle>
-<text class="node-label" data-id="buenos-aires" x="286" y="360">BS. AIRES</text>
+---
+
+## 🤝 Carrusel de Colaboraciones y Contadores del Hero
+
+- **Logos de colaboraciones (`index.html` → `#colaboraciones`):** Para sustituir un nombre por un logo real, guarda la imagen (PNG/SVG/WEBP con fondo transparente) en `assets/img/colaboraciones/` y reemplaza `<span class="partner-placeholder">...</span>` por:
+  ```html
+  <img src="assets/img/colaboraciones/logo.png" alt="Nombre" class="partner-logo-img" loading="lazy">
+  ```
+- **Contadores del Hero (`index.html` → `.hero-stats`):** Al cambiar un número (`3`, `+50`, `+30`), actualiza **tanto el texto visible como el atributo `data-counter="..."`** para que `js/stats-counter.js` anime hasta el valor correcto.
+
+---
+
+## 🔍 SEO y Vista Previa al Compartir
+
+- `index.html` y `actividades/index.html` incluyen `canonical`, Open Graph (`og:*`), Twitter/X Cards y `theme-color`. La portada agrega datos estructurados **JSON-LD** (`Organization`).
+- Imagen de preview: `assets/img/Cuadrado.png` (< 300 KB, requisito de WhatsApp).
+- `robots.txt` y `sitemap.xml` en la raíz; `/modo-beta/` está marcado `noindex, nofollow`.
+
+---
+
+## 🔒 Seguridad
+
+- Sin backend, formularios ni datos sensibles: sitio 100% estático.
+- Recursos CDN externos protegidos con **Subresource Integrity** (`integrity="sha384-..."`), `crossorigin="anonymous"` y `referrerpolicy="no-referrer"`.
+- Contenido dinámico generado con APIs seguras del DOM (`createElement` + `textContent`), sin `innerHTML` con datos ni handlers inline (`onclick`, `onerror`).
+- Enlaces dinámicos validados (`https://`, `http://` o `/`) y todo `target="_blank"` con `rel="noopener noreferrer"`.
+- Reglas completas para colaboradores en [AGENTS.md](AGENTS.md#3-reglas-estrictas-de-seguridad-y-calidad-invariantes).
+
+---
+
+## 💻 Ejecutar en Local
+
+El sitio usa rutas desde la raíz (`/css/...`, `/actividades/`), así que debe servirse con un servidor HTTP (no con `file://`):
+
+```bash
+npx serve .              # Node.js
+python -m http.server    # Python
 ```
 
-#### Reglas para las coordenadas:
-- **`cx`**: Posición horizontal (Eje X, rango 0–1000).
-- **`cy`**: Posición vertical (Eje Y, rango 0–500).
-- **`x` en el texto**: Igual a `cx`.
-- **`y` en el texto**: `cy - 15` (para que el texto flote sobre el punto).
-- **`data-id`**: Debe coincidir exactamente con el `locationKey` definido en `data-actividades.js`.
+O con la extensión **Live Server** de VS Code. Antes de hacer commit, valida la sintaxis JS:
 
----
-
-### Paso 3: Agregar el Botón de Filtro en `actividades.html`
-
-En `actividades.html`, dentro del contenedor de navegación `<nav class="filter-bar-scroll">`, agrega el botón chip correspondiente:
-
-```html
-<button class="filter-chip" data-filter="buenos-aires">🇦🇷 Buenos Aires</button>
+```bash
+for f in js/*.js; do node --check "$f"; done
 ```
 
-¡Listo! Con estos 3 pasos, el mapa y el feed de actividades funcionarán automáticamente de forma sincronizada.
+---
+
+## 🚀 Despliegue
+
+- **Hosting:** DigitalOcean App Platform (`webspace4buildoficial`, static site).
+- **Dominio:** `https://www.space4build.xyz/` (y `https://space4build.xyz/`).
+- **Deploy automático:** Activado en la rama `main` (`deploy_on_push: true`). Cada `git push origin main` publica los cambios en ~1 minuto.
 
 ---
 
-## ⚡ Mantenimiento y Buenas Prácticas
+## 🤝 Contribuir (Humanos y Agentes de IA)
 
-1. **Rendimiento:** No agregar librerías externas pesadas (como frameworks JS, Leaflet o Mapbox). Toda la manipulación del mapa y del feed se realiza con JavaScript estándar ultraligero.
-2. **Imágenes:** Si se reemplazan logotipos o imágenes en `assets/img/`, conservar los mismos nombres de archivo y formatos para mantener las referencias intactas.
-3. **Licencia:** Contenido libre y abierto bajo licencia **CC0 (Dominio Público)**. Iniciativa de arquitectura e infraestructura técnica respaldada por **XPEPROJECTS**.
+Este proyecto es **open source** y está preparado para recibir contribuciones tanto de desarrolladores como de agentes de IA:
+
+- Lee **[CONTRIBUTING.md](CONTRIBUTING.md)** para conocer el flujo local, estándares de código y checklist de Pull Requests.
+- Lee **[AGENTS.md](AGENTS.md)** si trabajas con asistentes o agentes de código (Antigravity, Claude Code, Cursor, Copilot, Codex).
+
+---
+
+## 📜 Licencia
+
+Contenido libre y abierto bajo licencia **[CC0 1.0 Universal](LICENSE)** (Dominio Público). Iniciativa respaldada en arquitectura e infraestructura técnica por **XPEPROJECTS**.

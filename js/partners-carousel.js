@@ -1,4 +1,11 @@
-// js/partners-carousel.js — Carrusel infinito de colaboraciones (auto-scroll · flechas · drag · touch)
+/**
+ * js/partners-carousel.js — Carrusel horizontal infinito de Colaboraciones (index.html)
+ *
+ * Soporta auto-scroll continuo (respetando `prefers-reduced-motion`), pausa en hover,
+ * botones laterales (◀ / ▶), arrastre con mouse en PC y swipe táctil nativo en móviles.
+ * Incluye tope estricto de clonación para evitar bucles infinitos antes del primer layout.
+ */
+'use strict';
 
 document.addEventListener('DOMContentLoaded', () => {
   const viewport = document.getElementById('partners-viewport');

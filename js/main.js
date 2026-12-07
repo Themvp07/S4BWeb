@@ -1,4 +1,14 @@
-// js/main.js — Navbar scroll · Mobile menu · Scroll animations
+/**
+ * js/main.js — Controlador global compartido por todas las páginas
+ *
+ * Responsabilidades:
+ *  - Efecto translúcido del navbar al hacer scroll.
+ *  - Menú hamburguesa móvil (apertura, cierre al navegar o al hacer clic fuera).
+ *  - Scroll-spy para sombrear automáticamente la sección activa en el navbar.
+ *  - Aparición animada de bloques al entrar en viewport (IntersectionObserver).
+ *  - Notificaciones suaves para los botones de Comunidad y "Muy pronto..." (Modo Beta).
+ */
+'use strict';
 
 document.addEventListener('DOMContentLoaded', () => {
 

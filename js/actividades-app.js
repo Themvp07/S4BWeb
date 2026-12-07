@@ -1,7 +1,18 @@
 /**
- * actividades-app.js — v6 (Leaflet Dark Matter + Neon Markers + Auto Filter Chips)
- * Space4Build — Controlador de Actividades e Impacto Global
+ * js/actividades-app.js — Controlador de /actividades/ (Impacto Global)
+ *
+ * Responsabilidades:
+ *  1. Efecto typewriter en el encabezado principal.
+ *  2. Agrupación automática de ciudades únicas a partir de `actividadesData`.
+ *  3. Generación segura de tarjetas en `ACTIVITY_LOG` usando APIs nativas del DOM.
+ *  4. Generación automática de chips de filtro por ciudad.
+ *  5. Mapa interactivo Leaflet + OpenStreetMap (modo oscuro) con clustering neón.
+ *
+ * Seguridad:
+ *  - No utiliza asignaciones directas de HTML con datos externos; construye nodos DOM con `textContent`.
+ *  - Valida protocolos de enlaces (`https://`, `http://` o `/`) antes de crear etiquetas `<a>`.
  */
+'use strict';
 
 document.addEventListener('DOMContentLoaded', () => {
 
@@ -77,6 +88,29 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ─────────────────────────────────────────
      2. RENDER DE TARJETAS (ACTIVITY_LOG)
   ───────────────────────────────────────── */
+  function isSafeUrl(rawUrl) {
+    if (!rawUrl || typeof rawUrl !== 'string') return false;
+    const trimmed = rawUrl.trim();
+    return /^(https?:\/\/|\/)/i.test(trimmed);
+  }
+
+  function createFallbackCover(act, color) {
+    const fallback = document.createElement('div');
+    fallback.className = 'activity-cover-fallback';
+    fallback.style.setProperty('--cat-color', color);
+
+    const flagEl = document.createElement('span');
+    flagEl.className = 'activity-cover-flag';
+    flagEl.textContent = act.flag || '🌐';
+
+    const locEl = document.createElement('span');
+    locEl.className = 'activity-cover-loc';
+    locEl.textContent = act.location || '';
+
+    fallback.append(flagEl, locEl);
+    return fallback;
+  }
+
   function renderActivities(filterKey) {
     if (!activitiesGrid) return;
     filterKey = filterKey || 'all';
@@ -85,16 +119,25 @@ document.addEventListener('DOMContentLoaded', () => {
       ? data
       : data.filter(a => a.locationKey === filterKey);
 
-    activitiesGrid.innerHTML = '';
+    activitiesGrid.replaceChildren();
 
     if (list.length === 0) {
-      activitiesGrid.innerHTML = '<div class="no-results"><span>🌐</span><span>// No hay actividades para esta ubicación.</span></div>';
+      const empty = document.createElement('div');
+      empty.className = 'no-results';
+      const icon = document.createElement('span');
+      icon.textContent = '🌐';
+      const msg = document.createElement('span');
+      msg.textContent = '// No hay actividades para esta ubicación.';
+      empty.append(icon, msg);
+      activitiesGrid.appendChild(empty);
       return;
     }
 
+    const fragment = document.createDocumentFragment();
+
     list.forEach((act, i) => {
       const cat    = CATEGORY[act.categoryKey] || { label: act.category, color: '#00E5FF' };
-      const hasUrl = Boolean(act.url && act.url.trim());
+      const hasUrl = isSafeUrl(act.url);
       const hasImg = Boolean(act.image && act.image.trim());
 
       const card = document.createElement(hasUrl ? 'a' : 'article');
@@ -104,40 +147,71 @@ document.addEventListener('DOMContentLoaded', () => {
       card.setAttribute('role', 'listitem');
 
       if (hasUrl) {
-        card.href = act.url;
+        card.href = act.url.trim();
         card.target = '_blank';
         card.rel = 'noopener noreferrer';
         card.setAttribute('aria-label', `${act.title} — ${act.location} (abrir evidencia)`);
       }
 
-      const fallbackHtml = `
-        <div class="activity-cover-fallback" style="--cat-color:${cat.color};">
-          <span class="activity-cover-flag">${act.flag}</span>
-          <span class="activity-cover-loc">${act.location}</span>
-        </div>`;
+      // Header de tarjeta (categoría + año)
+      const cardTop = document.createElement('div');
+      cardTop.className = 'card-top';
 
-      const coverHtml = hasImg
-        ? `<div class="activity-cover">
-             <img src="${act.image}" alt="${act.title}" class="activity-cover-img" loading="lazy" decoding="async"
-               onerror="this.parentElement.innerHTML=\`<div class='activity-cover-fallback' style='--cat-color:${cat.color};'><span class='activity-cover-flag'>${act.flag}</span><span class='activity-cover-loc'>${act.location}</span></div>\`">
-           </div>`
-        : `<div class="activity-cover">${fallbackHtml}</div>`;
+      const badge = document.createElement('span');
+      badge.className = 'category-badge';
+      badge.style.background = `${cat.color}22`;
+      badge.style.color = cat.color;
+      badge.style.border = `1px solid ${cat.color}44`;
+      badge.textContent = cat.label;
 
-      card.innerHTML = `
-        <div class="card-top">
-          <span class="category-badge" style="background:${cat.color}22; color:${cat.color}; border:1px solid ${cat.color}44;">
-            ${cat.label}
-          </span>
-          <span class="year-tag">${act.year}</span>
-        </div>
-        <div>
-          <div class="card-location"><span>${act.flag}</span><span>${act.location}</span></div>
-          <h3>${act.title}</h3>
-        </div>
-        <p>${act.description}</p>
-        ${coverHtml}`;
-      activitiesGrid.appendChild(card);
+      const yearTag = document.createElement('span');
+      yearTag.className = 'year-tag';
+      yearTag.textContent = act.year || '';
+
+      cardTop.append(badge, yearTag);
+
+      // Ubicación + título
+      const headerBlock = document.createElement('div');
+      const locRow = document.createElement('div');
+      locRow.className = 'card-location';
+      const flagSpan = document.createElement('span');
+      flagSpan.textContent = act.flag || '';
+      const locSpan = document.createElement('span');
+      locSpan.textContent = act.location || '';
+      locRow.append(flagSpan, locSpan);
+
+      const titleEl = document.createElement('h3');
+      titleEl.textContent = act.title || '';
+      headerBlock.append(locRow, titleEl);
+
+      // Descripción
+      const descEl = document.createElement('p');
+      descEl.textContent = act.description || '';
+
+      // Portada 16:9 con fallback limpio sin onerror inline
+      const cover = document.createElement('div');
+      cover.className = 'activity-cover';
+
+      if (hasImg) {
+        const img = document.createElement('img');
+        img.src = act.image.trim();
+        img.alt = act.title || act.location || 'Actividad Space4Build';
+        img.className = 'activity-cover-img';
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        img.addEventListener('error', () => {
+          cover.replaceChildren(createFallbackCover(act, cat.color));
+        }, { once: true });
+        cover.appendChild(img);
+      } else {
+        cover.appendChild(createFallbackCover(act, cat.color));
+      }
+
+      card.append(cardTop, headerBlock, descEl, cover);
+      fragment.appendChild(card);
     });
+
+    activitiesGrid.appendChild(fragment);
   }
 
   /* ─────────────────────────────────────────
@@ -167,18 +241,25 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ─────────────────────────────────────────
-     4. MAPA INTERACTIVO LEAFLET (DARK MATTER)
+     4. MAPA INTERACTIVO LEAFLET (DARK CYBERPUNK)
   ───────────────────────────────────────── */
   let map = null;
-  let markersByKey = new Map();
+  const markersByKey = new Map();
   let allBounds = null;
-  let activeKey = 'all';
+
+  function escapeAttr(str) {
+    return String(str || '').replace(/[&<>"']/g, ch => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[ch]));
+  }
 
   function createNeonIcon(city, isActive) {
-    const badge = city.count > 1 ? `<span class="s4b-marker-count">${city.count}</span>` : '';
+    const count = Number(city.count) || 0;
+    const badge = count > 1 ? `<span class="s4b-marker-count">${count}</span>` : '';
+    const safeLabel = escapeAttr(city.location);
     return L.divIcon({
       className: 's4b-marker-wrapper',
-      html: `<div class="s4b-marker${isActive ? ' is-active' : ''}" aria-label="${city.location}">
+      html: `<div class="s4b-marker${isActive ? ' is-active' : ''}" aria-label="${safeLabel}">
                <span class="s4b-marker-pulse"></span>
                <span class="s4b-marker-dot"></span>
                ${badge}
@@ -188,8 +269,26 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  function createCityTooltipEl(city) {
+    const wrap = document.createElement('span');
+
+    const flagEl = document.createElement('span');
+    flagEl.className = 's4b-tt-flag';
+    flagEl.textContent = `${city.flag} `;
+
+    const nameEl = document.createElement('strong');
+    nameEl.textContent = city.location;
+
+    const metaEl = document.createElement('span');
+    metaEl.className = 's4b-tt-meta';
+    const plural = city.count === 1 ? 'actividad' : 'actividades';
+    metaEl.textContent = ` · ${city.count} ${plural}`;
+
+    wrap.append(flagEl, nameEl, metaEl);
+    return wrap;
+  }
+
   function updateMarkerStates(selectedKey) {
-    activeKey = selectedKey;
     cities.forEach(city => {
       const marker = markersByKey.get(city.key);
       if (marker) {
@@ -270,11 +369,11 @@ document.addEventListener('DOMContentLoaded', () => {
         title: city.location
       });
 
-      const plural = city.count === 1 ? 'actividad' : 'actividades';
-      marker.bindTooltip(
-        `<span class="s4b-tt-flag">${city.flag}</span> <strong>${city.location}</strong> <span class="s4b-tt-meta">· ${city.count} ${plural}</span>`,
-        { direction: 'top', offset: [0, -14], className: 's4b-leaflet-tooltip' }
-      );
+      marker.bindTooltip(createCityTooltipEl(city), {
+        direction: 'top',
+        offset: [0, -14],
+        className: 's4b-leaflet-tooltip'
+      });
 
       marker.on('click', () => {
         selectLocation(city.key, true);

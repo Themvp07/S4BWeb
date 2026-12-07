@@ -256,7 +256,7 @@
   min-height: 100vh;
   display: flex;
   align-items: center;
-  padding: 8rem 0 5rem;
+  padding: 6.5rem 0 3rem;
   overflow: hidden;
 }
 
@@ -700,88 +700,6 @@
 }
 
 /* ══════════════════════════════════════════
-   IMPACTO SOCIAL
-══════════════════════════════════════════ */
-.impact-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.25rem;
-}
-
-.impact-card {
-  background: var(--gradient-card);
-  border: 1px solid var(--border-color);
-  clip-path: var(--clip-card);
-  padding: 2rem;
-  text-align: center;
-  transition: all var(--transition);
-}
-
-.impact-card:hover {
-  border-color: rgba(0, 229, 255, 0.25);
-  transform: translateY(-3px);
-  box-shadow: var(--glow-cyan);
-}
-
-.impact-number {
-  font-family: var(--font-display);
-  font-size: 2.2rem;
-  font-weight: 900;
-  margin-bottom: 0.35rem;
-  line-height: 1;
-}
-
-.impact-card p { font-size: 0.84rem; color: var(--text-muted); }
-
-.impact-details {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.25rem;
-  margin-top: 3rem;
-}
-
-.impact-detail-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border-color);
-  clip-path: var(--clip-card);
-  padding: 1.75rem;
-  display: flex;
-  gap: 1.25rem;
-  align-items: flex-start;
-  transition: all var(--transition);
-}
-
-.impact-detail-card:hover {
-  border-color: rgba(0, 229, 255, 0.2);
-  box-shadow: var(--shadow-card);
-}
-
-.impact-detail-icon {
-  width: 44px;
-  height: 44px;
-  clip-path: var(--clip-btn);
-  background: rgba(0, 229, 255, 0.08);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.3rem;
-  flex-shrink: 0;
-}
-
-.impact-detail-content h4 {
-  font-size: 0.82rem;
-  margin-bottom: 0.4rem;
-  color: var(--text-main);
-  font-family: var(--font-mono);
-  letter-spacing: 0.06em;
-}
-
-.impact-detail-content p {
-  font-size: 0.82rem;
-  color: var(--text-muted);
-}
-
-/* ══════════════════════════════════════════
    CTA COMUNIDAD
 ══════════════════════════════════════════ */
 .community-section { position: relative; overflow: hidden; }
@@ -790,7 +708,7 @@
   background: linear-gradient(135deg, rgba(0, 229, 255, 0.06) 0%, rgba(139, 92, 246, 0.06) 100%);
   border: 1px solid rgba(0, 229, 255, 0.15);
   clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 24px 100%, 0 calc(100% - 24px));
-  padding: 5rem 3rem;
+  padding: 2.25rem 2rem;
   text-align: center;
   position: relative;
   overflow: hidden;
@@ -811,12 +729,12 @@
 .community-inner h2 {
   font-size: clamp(1.8rem, 4vw, 2.8rem);
   letter-spacing: -0.02em;
-  margin-bottom: 1.25rem;
+  margin-bottom: 0.85rem;
 }
 
 .community-inner p {
   max-width: 560px;
-  margin: 0 auto 2.5rem;
+  margin: 0 auto 1.5rem;
   font-size: 1rem;
   color: var(--text-muted);
 }
@@ -827,7 +745,7 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.7rem;
-  margin-top: 2.5rem;
+  margin-top: 0.75rem;
 }
 
 .social-btn {
@@ -862,12 +780,12 @@
    COLABORACIONES / PARTNERS MARQUEE
 ══════════════════════════════════════════ */
 .partners-section {
-  padding-top: 4.5rem;
-  padding-bottom: 4.5rem;
+  padding-top: 3rem;
+  padding-bottom: 3rem;
 }
 
 .partners-header {
-  margin-bottom: 2.25rem;
+  margin-bottom: 1.5rem;
 }
 
 .partners-carousel {
@@ -1013,8 +931,8 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.9rem;
-  margin-bottom: 2rem;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
 }
 
 .community-join-msg {
@@ -1022,19 +940,24 @@
   font-size: 0.8rem;
   color: var(--accent-cyan);
   background: rgba(8, 12, 20, 0.92);
-  border: 1px solid rgba(0, 229, 255, 0.35);
+  border: 0 solid rgba(0, 229, 255, 0.35);
   box-shadow: var(--glow-cyan);
-  padding: 0.55rem 1.1rem;
+  padding: 0 1.1rem;
   clip-path: var(--clip-btn);
   max-width: 90%;
+  max-height: 0;
+  overflow: hidden;
   opacity: 0;
   visibility: hidden;
   transform: translateY(-6px);
-  transition: opacity 0.5s ease, transform 0.5s ease, visibility 0.5s ease;
+  transition: opacity 0.45s ease, transform 0.45s ease, visibility 0.45s ease, max-height 0.4s ease, padding 0.4s ease, border-width 0.3s ease;
   pointer-events: none;
 }
 
 .community-join-msg.is-visible {
+  max-height: 80px;
+  padding: 0.55rem 1.1rem;
+  border-width: 1px;
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
@@ -1075,7 +998,7 @@
 ══════════════════════════════════════════ */
 .footer {
   border-top: 1px solid rgba(0, 229, 255, 0.08);
-  padding: 4rem 0 2.5rem;
+  padding: 2.75rem 0 2rem;
   margin-top: 2rem;
 }
 
@@ -1197,7 +1120,6 @@
 @media (max-width: 1024px) {
   .hero-inner { grid-template-columns: 1fr; }
   .hero-visual { display: none; }
-  .impact-grid { grid-template-columns: repeat(3, 1fr); }
   .footer-grid { grid-template-columns: 1fr 1fr; }
 }
 
@@ -1205,11 +1127,9 @@
   .nav-links, .btn-community { display: none; }
   .hamburger { display: flex; }
 
-  .impact-grid     { grid-template-columns: 1fr 1fr; }
-  .impact-details  { grid-template-columns: 1fr; }
   .programs-grid   { grid-template-columns: 1fr; }
   .events-grid     { grid-template-columns: 1fr; }
-  .community-inner { padding: 3rem 1.5rem; }
+  .community-inner { padding: 2rem 1.25rem; }
   .footer-grid     { grid-template-columns: 1fr 1fr; gap: 2rem; }
   .footer-bottom   { flex-direction: column; text-align: center; }
   .hero-stats      { flex-direction: row; flex-wrap: wrap; }
@@ -1217,7 +1137,6 @@
 }
 
 @media (max-width: 480px) {
-  .impact-grid { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr; }
   .hero-stats  { flex-direction: column; }
   .community-inner { clip-path: none; }

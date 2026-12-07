@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /modo-beta/
+
+Sitemap: https://www.space4build.xyz/sitemap.xml

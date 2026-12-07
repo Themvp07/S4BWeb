@@ -1,4 +1,10 @@
-// js/filter-programs.js — Filtrado interactivo de programas
+/**
+ * js/filter-programs.js — Filtrado interactivo de áreas en Zona Builder (index.html)
+ *
+ * Filtra tarjetas `.program-card` por `data-category` manteniendo atributos `aria-pressed`
+ * y cancelando temporizadores previos para evitar condiciones de carrera en clics rápidos.
+ */
+'use strict';
 
 document.addEventListener('DOMContentLoaded', () => {
 
