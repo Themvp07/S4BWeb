@@ -127,7 +127,7 @@ The bottom section of `actividades/index.html` highlights public on-chain and tr
 ## 🔍 SEO & Social Link Previews
 
 - `index.html` and `actividades/index.html` include canonical tags, Open Graph (`og:*`), Twitter/X Cards, `theme-color`, and **JSON-LD** (`Organization`) structured data.
-- Social preview image: `assets/img/Cuadrado.png` (< 300 KB for reliable WhatsApp previews).
+- Social preview image: `assets/img/Redondo.png` (`512×512`, < 300 KB for reliable WhatsApp previews).
 - `robots.txt` and `sitemap.xml` are included at the root; `/modo-beta/` is set to `noindex, nofollow`.
 
 ---

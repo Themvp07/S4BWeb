@@ -129,7 +129,7 @@ La sección inferior de `actividades/index.html` muestra los reportes públicos 
 ## 🔍 SEO y Vista Previa al Compartir
 
 - `index.html` y `actividades/index.html` incluyen `canonical`, Open Graph (`og:*`), Twitter/X Cards y `theme-color`. La portada agrega datos estructurados **JSON-LD** (`Organization`).
-- Imagen de preview: `assets/img/Cuadrado.png` (< 300 KB, requisito de WhatsApp).
+- Imagen de preview: `assets/img/Redondo.png` (`512×512`, < 300 KB, requisito de WhatsApp).
 - `robots.txt` y `sitemap.xml` en la raíz; `/modo-beta/` está marcado `noindex, nofollow`.
 
 ---
